@@ -5,6 +5,7 @@ import { setKeyHandler } from './input.js';
 import { fmtLen } from './scarfFacts.js';
 import { toggleMute } from './knit.js';
 import * as S from './state.js';
+import { GUS_PATTERN, gusOffered } from './gus.js';
 import * as audio from './audio.js';
 import * as toasts from './toasts.js';
 import { chartOf, recordChart, suggestedSlots, patternRender, silhouette, fitCanvas, cellFor } from './render.js';
@@ -35,7 +36,7 @@ function renderBook() {
   // cover
   const ribbons = el('div', { class: 'ribbons', 'aria-label': 'Chapter ribbons' });
   S.CHAPTERS.forEach((name, i) => ribbons.append(el('span', { class: 'ribbon' + (S.chapterDone(i + 1) ? ' won' : '') + (s.bookComplete ? ' gold' : ''), title: `${name}${S.chapterDone(i + 1) ? ': ribbon earned' : ''}` })));
-  const done = s.finishedPatterns.length;
+  const done = S.BOOK.filter((p) => s.finishedPatterns.includes(p.id)).length;   // (the book's own: not A Scarf for Gus)
   const cover = el('div', { class: 'cover' },
     el('h1', { text: s.bookComplete ? 'Pattern Book: complete!' : 'Pattern Book' }),
     el('div', { class: 'sub', text: `${done} of ${S.BOOK.length} patterns knit · ${fmt(s.lifetimeStitches)} stitches so far` }),
@@ -64,6 +65,15 @@ function renderBook() {
     big('bag', 'Knitting Bag', 'Your tools', () => go('bag'), bagHasNew()),
   );
   page.append(btns);
+  // the Central Park Pigeon crossover (gus.js): A Scarf for Gus, free, for anyone who plays it in this browser
+  const gusP = gusOffered() && S.patternById(GUS_PATTERN);
+  if (gusP) {
+    const nook = el('section', { class: 'gus-nook', 'aria-label': 'For Central Park Pigeon' },
+      el('h2', { class: 'chapter-title', text: 'For Gus, from Central Park Pigeon' }),
+      el('p', { class: 'gus-sub', text: 'A free pattern: knit Gus a scarf in any yarns you like, and he wears it next time you play.' }),
+      el('div', { class: 'cards' }, card(gusP, 0, 1)));
+    page.append(nook);
+  }
   // chapter tabs
   const tabs = el('div', { class: 'tabs', role: 'tablist' });
   S.CHAPTERS.forEach((name, i) => {

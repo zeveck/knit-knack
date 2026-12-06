@@ -92,7 +92,8 @@ const BLURB = {
 "patchwork-blanket": "A patchwork blanket of textured cream, sage and honey squares.",
 "yoke-sweater": "A cozy cream sweater with a cranberry diamond yoke.",
 "cabled-cardigan": "A honey cardigan with cables up the front and brown buttons.",
-"heirloom-afghan": "A big cream afghan with Fair Isle, bobbles and cables: everything you know."
+"heirloom-afghan": "A big cream afghan with Fair Isle, bobbles and cables: everything you know.",
+"gus-scarf": "A little striped scarf for Gus, the pigeon from Central Park Pigeon. Knit it in any yarns you like."
 };
 
 const P = [];
@@ -979,6 +980,20 @@ knit(dome(22, 10, [22, 22, 20, 20, 20, 20, 18, 18, 16, 16, 14, 14, 10, 10])).sha
     slots: { A: Y('cream'), B: Y('cranberry', 'wool', 'Fair Isle motif'), C: Y('sage', 'wool', 'Fair Isle ground'), D: Y('honey', 'wool', 'Bobble band') } },
   p);
 }
+
+// =====================================================================================
+// Outside the book: A Scarf for Gus (the Central Park Pigeon crossover, gus.js). Free and open to anyone who plays
+// Central Park Pigeon in this browser; not one of the book's 47 (no chapter count, no "all patterns").
+// =====================================================================================
+
+add({ id: 'gus-scarf', name: 'A Scarf for Gus', chapter: 2, technique: 'Garter stripes, pigeon-sized',
+  source: 'Garter stitch (k every row) over 12 sts, with 2-row stripes in two contrast colors', repeat: { width: 1, edges: 0, rows: 2 },
+  wear: { slot: 'neck', fit: 'hang' },
+  finishing: 'Finishing: weave in the ends and block flat. Tie it loosely round a pigeon (or a doll).',
+  notes: ['Finish it and Gus wears it the next time you play Central Park Pigeon in this browser, in exactly the yarns you knit it in. Change yarns on any stitch you like: he wears every one.'],
+  slots: { A: Y('orange', 'wool', 'Main'), B: Y('cream', 'wool', 'Stripe'), C: Y('charcoal', 'wool', 'Edge stripe') } },
+knit(rect(12, 40)).texture('garter').colors((r) => (r === 5 || r === 6 || r === 35 || r === 36 ? 'C' : r === 9 || r === 10 || r === 31 || r === 32 ? 'B' : null)));
+export const EXTRAS = [P.pop()];
 
 export const PATTERNS = P;
 export const CHAPTERS = ['First Stitches', 'Warm Things', 'Colorwork', 'Cables and Texture', 'Lace', 'Knitted Friends', 'Big Projects'];

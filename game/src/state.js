@@ -12,10 +12,15 @@ export const CHAPTERS = ['First Stitches', 'Warm Things', 'Colorwork', 'Cables a
 // ---------------------------------------------------------------- the book (set by main once patterns load)
 export let BOOK = [];
 export function setBook(list) { BOOK = list; }
-export const patternById = (id) => BOOK.find((p) => p.id === id) || null;
+// patterns outside the book (gus.js: A Scarf for Gus), and whether each is open; never counted as the book's
+export let EXTRAS = [];
+let extraOpen = () => false;
+export function setExtras(list, open) { EXTRAS = list || []; extraOpen = open || (() => false); }
+export const isExtra = (id) => EXTRAS.some((p) => p.id === id);
+export const patternById = (id) => BOOK.find((p) => p.id === id) || EXTRAS.find((p) => p.id === id) || null;
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // find a pattern by id or by name ("Bobble Hat")
-export function findPattern(idOrName) { const s = slug(idOrName); return BOOK.find((p) => p.id === idOrName || slug(p.id) === s || slug(p.name) === s) || null; }
+export function findPattern(idOrName) { const s = slug(idOrName); return [...BOOK, ...EXTRAS].find((p) => p.id === idOrName || slug(p.id) === s || slug(p.name) === s) || null; }
 export const chapterPatterns = (n) => BOOK.filter((p) => p.chapter === n);
 export const chapterLast = (n) => { const l = chapterPatterns(n); return l[l.length - 1] || null; };
 
@@ -335,7 +340,7 @@ export function patternsUnlocked() { return overrideOn() ? BOOK.length : pattern
 // one already knit (so switching "Unlock everything" off never strands a piece)
 export const patternUnlocked = (id) => {
   const i = BOOK.findIndex((p) => p.id === id);
-  if (i < 0) return false;
+  if (i < 0) return isExtra(id) && !!extraOpen(id);
   if (i < patternsUnlocked()) return true;
   const s = get();
   return !!s.pieces[pieceId(id)] || s.finishedPatterns.includes(id);

@@ -16,6 +16,7 @@
    - 9c `--change let the infinite scarf hang in the cozy room, growing across the wall as it gets longer`
    then publish (--no-confirm)
 10. `--fix all --publish --no-confirm` — #5: Test isn't always readable (https://github.com/zeveck/knit-knack/issues/5)
+11. (from the Central Park Pigeon session, for its issue #58; the person: "Can we do the Knit Knack work from here?" … "My thought was mostly whether it's better to have one agent do it all because then you can verify it all works together") A Scarf for Gus: design/CHANGE_5.md
 
 ## Settings
 
@@ -129,3 +130,7 @@ Order: these land before changes 2 and 3 are built.
 - Local git identity: commit with `-c user.name=gamegen -c user.email=gamegen@users.noreply.github.com`; the gallery repo (zeveck/synapticnoise, cloned at .gamegen/gallery) uses Rich Conlan <2100661+zeveck@users.noreply.github.com>.
 - The art page in plans/knit-knack/art/ was hand-patched for phones (gamegen issue #56); a rebuild loses the patch.
 - Spending: original $12.33 of $50; change 3 art $0.86 of its $20.
+
+## Change 5 (request 11): A Scarf for Gus
+
+- [x] Built and tested with Central Park Pigeon side by side (design/CHANGE_5.md); tracking issue #8 (https://github.com/zeveck/knit-knack/issues/8). Not published.

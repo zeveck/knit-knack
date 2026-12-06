@@ -135,6 +135,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .chapter-title { font-size: 22px; color: var(--plum); margin: 4px 2px 10px; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.gus-nook { margin: 4px 0 18px; }
+.gus-nook .gus-sub { margin: -4px 2px 10px; opacity: .8; font-size: 15px; }
 .card {
   position: relative; border-radius: 14px; background: var(--paper); box-shadow: var(--shadow-sm); padding: 10px; display: flex; flex-direction: column; gap: 6px;
   border: 0; text-align: left; transition: transform 0.1s; min-width: 0;

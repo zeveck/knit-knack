@@ -287,7 +287,7 @@ function openSlot(slot) {
       else pv.replaceChildren(el('span', { class: 'icw big', html: ICON.scarf }));
     });
   }));
-  if (!grid.children.length) box.append(el('p', { class: 'empty-note dark', text: slot === 'neck' ? 'Nothing for the neck yet. Finish a cowl or the Braided Scarf Panel, or knit the Infinite Scarf.' : `Nothing for the ${SLOT_NAMES[slot].toLowerCase()} yet. Finish a wearable from the book and it will be here.` }));
+  if (!grid.children.length) box.append(el('p', { class: 'empty-note dark', text: slot === 'neck' ? 'Nothing for the neck yet. Finish a cowl, the Braided Scarf Panel or a Scarf for Gus, or knit the Infinite Scarf.' : `Nothing for the ${SLOT_NAMES[slot].toLowerCase()} yet. Finish a wearable from the book and it will be here.` }));
   box.append(grid);
   if (cur) {
     const off = el('button', { class: 'btn', text: 'Take off' });

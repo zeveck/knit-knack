@@ -52,6 +52,14 @@ Every pattern is a real one you could knit, with a full written pattern behind
 |---|---|
 | ![The Colorwork chapter of the Pattern Book, with a Fair Isle coaster, a heart pillow, a strawberry pouch and more](media/screenshots/book.jpg) | ![The written pattern for the Snowflake Mitten, row by row](media/screenshots/read-the-pattern.jpg) |
 
+## A Scarf for Gus
+
+Play [Central Park Pigeon](https://centralparkpigeon.synapticnoise.com) in the same browser and
+the book gets a free pattern on its front page: **A Scarf for Gus**, a little garter-stripe
+scarf for that game's pigeon hero. Knit it in any yarns you like (change yarn on any stitch),
+and the next time you play Central Park Pigeon, Gus is wearing it, stitch for stitch. Knit
+another and he swaps to the new one. It sits outside the book's 47 and doesn't count toward them.
+
 ## Yarn
 
 Pick from 30 colors or mix your own, in eight kinds of yarn that each knit up differently:
@@ -205,6 +213,13 @@ and sound with these plugins, built it, and play-tested it:
 The stitches, the turning tubes, needles, dolls' outfits, Purl's coats, scarf sky and everything else are drawn in code, so
 every piece shows exactly the yarns you chose. A knitting tech editor reviewed all 47 written
 patterns, and every problem it found was fixed.
+
+Later, the Central Park Pigeon session added the crossover for that game's issue
+[#58](https://github.com/zeveck/central-park-pigeon/issues/58):
+
+> The idea is that when playing KK if the game detects a save for Central Park pigeon in the browser then it should include a freely selectable pattern to knit a scarf for Gus.
+
+That added A Scarf for Gus and the small cookie that carries it to the other game.
 
 ## Replaying the tests
 

@@ -12,7 +12,7 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { parseChart, rowWording, writtenPattern, roundTrip, wordingCursor, stripWording, CABLES } from '../game/src/chart.js';
-import { PATTERNS, PALETTE, CHAPTERS } from '../game/src/patterns.js';
+import { PATTERNS, PALETTE, CHAPTERS, EXTRAS } from '../game/src/patterns.js';
 import { TEX } from '../game/src/patternKit.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -46,6 +46,17 @@ const problems = [];
 const fail = (id, msg) => { fails++; problems.push(`FAIL ${id}: ${msg}`); };
 const yarnsOf = (p) => Object.fromEntries(Object.entries(p.slots).map(([k, v]) => [k, `${v.color[0].toUpperCase() + v.color.slice(1)} ${v.type === 'stripe' ? 'self-striping' : v.type}`]));
 const charts = new Map();
+
+// ---------------------------------------------------------------- patterns outside the book (A Scarf for Gus, gus.js)
+for (const p of EXTRAS || []) {
+  const ch = parseChart(p);
+  if (ch.errors.length) fail(p.id, `chart: ${ch.errors.slice(0, 3).join('; ')}`);
+  if (ch.round) fail(p.id, 'the Central Park Pigeon cookie reads a flat chart');
+  if (!(ch.width >= 4 && ch.width <= 40 && ch.height >= 2 && ch.height <= 200 && ch.width * ch.height <= 3000)) fail(p.id, `${ch.width}×${ch.height} is outside the cookie's limits`);
+  const rt = roundTrip(ch, {});
+  if (rt && rt.length) fail(p.id, `written pattern doesn't read back (${rt.length})`);
+  if (PATTERNS.some((q) => q.id === p.id)) fail(p.id, 'also in the book');
+}
 
 // ---------------------------------------------------------------- per-pattern checks
 if (PATTERNS.length !== 47) fail('book', `${PATTERNS.length} patterns, expected 47`);

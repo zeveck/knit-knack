@@ -5,6 +5,7 @@ import { stripWording, wordingCursor, drapeOf } from './chart.js';
 import { el, $, ICON, go, openSheet, closeSheet, openSheetName, registerScreen, currentScreen, fmt, nb, fitStrip } from './ui.js';
 import { onRelease, onHold, markKnit, setKeyHandler, holdKnitter } from './input.js';
 import * as S from './state.js';
+import { GUS_PATTERN, sendGusScarf } from './gus.js';
 import * as audio from './audio.js';
 import * as toasts from './toasts.js';
 import { recordChart, isOldEdition, flatV1Ready, loadFlatV1, suggestedSlots, pieceRender } from './render.js';
@@ -560,6 +561,7 @@ function finishPiece() {
   toasts.hold(true);
   work.finish();
   const g = S.finishPiece(piece, pattern);
+  if (pattern.id === GUS_PATTERN) sendGusScarf();   // Central Park Pigeon: Gus wears it next time (gus.js)
   S.checkUnlocks();
   hud();
   setTimeout(() => { finishing = false; piece = null; go('finished', g.id); }, 650);
