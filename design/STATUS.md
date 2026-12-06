@@ -133,4 +133,4 @@ Order: these land before changes 2 and 3 are built.
 
 ## Change 5 (request 11): A Scarf for Gus
 
-- [x] Built and tested with Central Park Pigeon side by side (design/CHANGE_5.md); tracking issue #8 (https://github.com/zeveck/knit-knack/issues/8). Not published.
+- [x] Built and tested with Central Park Pigeon side by side (design/CHANGE_5.md); tracking issue #8 (https://github.com/zeveck/knit-knack/issues/8), closed by the push. Published 2026-12-06 (deploy of 2b840e7, re-run once after GitHub's "try again later"); checked live with Central Park Pigeon end to end.
