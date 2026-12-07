@@ -55,7 +55,7 @@ Every pattern is a real one you could knit, with a full written pattern behind
 ## A Scarf for Gus
 
 Play [Central Park Pigeon](https://centralparkpigeon.synapticnoise.com) in the same browser and
-the book gets a free pattern on its front page: **A Scarf for Gus**, a little garter-stripe
+the book gets an eighth tab, ★ For Gus, with a free pattern: **A Scarf for Gus**, a little garter-stripe
 scarf for that game's pigeon hero. Knit it in any yarns you like (change yarn on any stitch),
 and the next time you play Central Park Pigeon, Gus is wearing it, stitch for stitch. Knit
 another and he swaps to the new one. It sits outside the book's 47 and doesn't count toward them.

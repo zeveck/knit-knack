@@ -33,8 +33,9 @@ They're on different sites, so neither can read the other's localStorage. Two co
   toward the pieces that open the next book pattern, it can be your first wearable (Pip), and it hangs in the gallery,
   sits on a doll's neck and so on.
 - A save with no finished Gus scarf (new, or after Start over) clears the cookie at boot.
-- Shown on the book's front, under the big buttons, as "For Gus, from Central Park Pigeon" with its card, only when
-  `cpp_player` is there, or the save already has one started or knit (so it never strands a piece).
+- Shown as an eighth tab after the seven chapters, "★ For Gus" (★ alone on phones), titled "For Gus, from Central Park
+  Pigeon" with its card. (It first sat on the book's front under the big buttons; the person found that pushed the
+  book down, so it became a tab.) The tab is there only when `cpp_player` is there, or the save already has one started or knit (so it never strands a piece).
 - Finishing one writes the cookie; the finish screen says "Gus will be wearing it the next time you play Central Park
   Pigeon in this browser." The latest one finished is the one he gets.
 - Debug: `__game.gus()` → `{ player, scarf, offered }`.

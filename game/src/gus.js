@@ -4,7 +4,7 @@
 // talk through two small cookies on the parent domain (host-only on localhost, where cookies are shared across ports):
 //
 //   cpp_player=1        written by Central Park Pigeon when this browser plays it. Read here: the free pattern
-//                       "A Scarf for Gus" (patterns.js EXTRAS) appears at the front of the book.
+//                       "A Scarf for Gus" (patterns.js EXTRAS) appears in the book's For Gus tab.
 //   kk_gus_scarf=<v>    written here when a Scarf for Gus is finished (the latest one), and rewritten every time the
 //                       game opens (Safari keeps a script-written cookie only 7 days). Central Park Pigeon reads it and
 //                       Gus wears that scarf, stitch for stitch in the yarns you knit it in.

@@ -15,6 +15,8 @@ import { paintBallInto, yarnName } from './yarn.js';
 let menuFn = () => {};
 export const setMenu = (fn) => { menuFn = fn; };
 let chapter = 1;
+const GUS_TAB = 8;   // the For Gus tab (after the 7 chapters; shown only for Central Park Pigeon players)
+const tabOf = (p) => (p.id === GUS_PATTERN ? GUS_TAB : p.chapter);
 let flipQueue = [];
 
 const book = () => document.querySelector('[data-screen="book"]');
@@ -65,15 +67,6 @@ function renderBook() {
     big('bag', 'Knitting Bag', 'Your tools', () => go('bag'), bagHasNew()),
   );
   page.append(btns);
-  // the Central Park Pigeon crossover (gus.js): A Scarf for Gus, free, for anyone who plays it in this browser
-  const gusP = gusOffered() && S.patternById(GUS_PATTERN);
-  if (gusP) {
-    const nook = el('section', { class: 'gus-nook', 'aria-label': 'For Central Park Pigeon' },
-      el('h2', { class: 'chapter-title', text: 'For Gus, from Central Park Pigeon' }),
-      el('p', { class: 'gus-sub', text: 'A free pattern: knit Gus a scarf in any yarns you like, and he wears it next time you play.' }),
-      el('div', { class: 'cards' }, card(gusP, 0, 1)));
-    page.append(nook);
-  }
   // chapter tabs
   const tabs = el('div', { class: 'tabs', role: 'tablist' });
   S.CHAPTERS.forEach((name, i) => {
@@ -82,13 +75,27 @@ function renderBook() {
     t.addEventListener('click', () => { if (chapter !== i + 1) { chapter = i + 1; audio.play('page'); renderBook(); } });
     tabs.append(t);
   });
+  // the Central Park Pigeon crossover (gus.js): an 8th tab with A Scarf for Gus, for anyone who plays it in this browser
+  const gusP = gusOffered() && S.patternById(GUS_PATTERN);
+  if (!gusP && chapter === GUS_TAB) chapter = 1;
+  if (gusP) {
+    const t = el('button', { class: 'tab gus-tab' + (chapter === GUS_TAB ? ' on' : ''), role: 'tab', 'aria-selected': chapter === GUS_TAB ? 'true' : 'false', 'aria-label': 'For Gus, from Central Park Pigeon' }, el('span', { class: 'n', text: '★' }), el('span', { class: 'nm', text: 'For Gus' }));
+    t.addEventListener('click', () => { if (chapter !== GUS_TAB) { chapter = GUS_TAB; audio.play('page'); renderBook(); } });
+    tabs.append(t);
+  }
   page.append(tabs);
-  page.append(el('h2', { class: 'chapter-title', text: `${chapter}. ${S.CHAPTERS[chapter - 1]}` }));
   const cards = el('div', { class: 'cards' });
   const unlockedN = S.patternsEarned();
-  const list = S.BOOK.map((p, i) => ({ p, i })).filter((x) => x.p.chapter === chapter);
-  for (const { p, i } of list) cards.append(card(p, i, unlockedN));
-  if (!list.length) cards.append(el('p', { text: 'No patterns here yet.' }));
+  if (chapter === GUS_TAB) {
+    page.append(el('h2', { class: 'chapter-title', text: 'For Gus, from Central Park Pigeon' }),
+      el('p', { class: 'gus-sub', text: 'A free pattern: knit Gus a scarf in any yarns you like, and he wears it the next time you play Central Park Pigeon.' }));
+    cards.append(card(gusP, 0, 1));
+  } else {
+    page.append(el('h2', { class: 'chapter-title', text: `${chapter}. ${S.CHAPTERS[chapter - 1]}` }));
+    const list = S.BOOK.map((p, i) => ({ p, i })).filter((x) => x.p.chapter === chapter);
+    for (const { p, i } of list) cards.append(card(p, i, unlockedN));
+    if (!list.length) cards.append(el('p', { text: 'No patterns here yet.' }));
+  }
   page.append(cards);
   root.replaceChildren(page);
   // the newly unlocked cards flip over, with a chime (earned ones only: "Unlock everything" flips nothing)
@@ -187,7 +194,7 @@ registerScreen('book', {
     setKeyHandler((e) => {
       if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { menuFn(); return true; }
       if (e.key === 'm' || e.key === 'M') { toggleMute(); return true; }
-      if (e.key === 'ArrowRight' && chapter < 7) { chapter++; audio.play('page'); renderBook(); return true; }
+      if (e.key === 'ArrowRight' && chapter < (gusOffered() ? GUS_TAB : 7)) { chapter++; audio.play('page'); renderBook(); return true; }
       if (e.key === 'ArrowLeft' && chapter > 1) { chapter--; audio.play('page'); renderBook(); return true; }
       return false;
     });
@@ -237,7 +244,7 @@ function renderCastOn(p) {
   const chart = chartOf(p);
   if (!co || co.id !== p.id) co = { id: p.id, slots: suggestedSlots(p) };
   const page = el('div', { class: 'page' });
-  page.append(header('Cast on', () => go('book', { chapter: p.chapter })));
+  page.append(header('Cast on', () => go('book', { chapter: tabOf(p) })));
   const pv = el('div', { class: 'caston-pv' });
   const info = el('div', { class: 'caston-info' });
   info.append(el('h2', { text: p.name, style: { color: 'var(--plum)', fontSize: '28px' } }), el('div', { class: 'src', text: p.blurb || p.technique || '' }),
@@ -290,7 +297,7 @@ registerScreen('caston', {
     if (!castonEl()._cue) { castonEl()._cue = true; castonEl().addEventListener('scroll', scrollCue, { passive: true }); addEventListener('resize', scrollCue); }
     requestAnimationFrame(() => requestAnimationFrame(scrollCue));
     setKeyHandler((e) => {
-      if (e.key === 'Escape') { go('book', { chapter: p.chapter }); return true; }
+      if (e.key === 'Escape') { go('book', { chapter: tabOf(p) }); return true; }
       if (e.key === 'm' || e.key === 'M') { toggleMute(); return true; }
       return false;
     });
