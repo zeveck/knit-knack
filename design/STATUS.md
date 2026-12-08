@@ -17,6 +17,7 @@
    then publish (--no-confirm)
 10. `--fix all --publish --no-confirm` — #5: Test isn't always readable (https://github.com/zeveck/knit-knack/issues/5)
 11. (from the Central Park Pigeon session, for its issue #58; the person: "Can we do the Knit Knack work from here?" … "My thought was mostly whether it's better to have one agent do it all because then you can verify it all works together") A Scarf for Gus: design/CHANGE_5.md
+12. `--fix all --publish --no-confirm` — #7: The cat's collar does not look like a collar (https://github.com/zeveck/knit-knack/issues/7)
 
 ## Settings
 
@@ -134,3 +135,10 @@ Order: these land before changes 2 and 3 are built.
 ## Change 5 (request 11): A Scarf for Gus
 
 - [x] Built and tested with Central Park Pigeon side by side (design/CHANGE_5.md); tracking issue #8 (https://github.com/zeveck/knit-knack/issues/8), closed by the push. Published 2026-12-06 (deploy of 2b840e7, re-run once after GitHub's "try again later"); checked live with Central Park Pigeon end to end.
+
+## Fix (request 12): issue #7, then publish
+
+- [x] #7 the collar read as a grin/mustache (a thin up-curved arc under her mouth): now a shaded band thickest at the front, thinning round the sides, stitched, fur over its top edge, gold ring with the bell hanging from it; lower and flatter in the basket, per-cheer-frame neck spots (frame 3 tucks her head down). Shared game/src/purlThings.js (8d6f219). Art-only proof: bag Purl tab phone 411x796@2.625 + desktop 1280x800, Doll Shelf (dress purl), room, all 5 basket poses; three coats; no console errors. No replays (play unaffected).
+- [x] Fresh review (Sonnet): no must/should-fix; 3 nits (shadow blur at high DPR, per-frame draw cost, collar tail near the raised paw in cheer 1), left as is
+
+- [ ] Publish
