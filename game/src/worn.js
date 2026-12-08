@@ -12,6 +12,7 @@ import * as S from './state.js';
 import { fmtLen } from './scarfFacts.js';
 import { catImage, coatNow } from './catCoat.js';
 import { shapeOf, drawTube, toScreen, localBounds } from './tube.js';
+import { drawPurlThings, furAt } from './purlThings.js';
 import { parseChart, fill } from './chart.js';
 
 export const DOLLS = ['pip', 'clementine', 'bramble', 'juniper', 'basil', 'mabel', 'purl'];
@@ -891,25 +892,10 @@ function contactShadow(g, L, k) {
   g.drawImage(L.canvas, L.x - 10000, L.y);
   g.restore();
 }
-function drawPurlThings(g, A, k, things) {
+function drawNeckThings(g, A, k, things) {
   const a = A.neckAnchor || { x: 256, y: 248, angle: 0, scale: 0.92 };
-  const r = 62 * a.scale * k;
   g.save(); g.translate(a.x * k, a.y * k); g.rotate((a.angle * Math.PI) / 180);
-  if (things.includes('collar')) {
-    g.lineCap = 'round';
-    g.strokeStyle = '#6e1726'; g.lineWidth = r * 0.3;
-    g.beginPath(); g.ellipse(0, -r * 0.35, r, r * 0.45, 0, Math.PI * 0.12, Math.PI * 0.88); g.stroke();
-    g.strokeStyle = '#a8293d'; g.lineWidth = r * 0.2;
-    g.beginPath(); g.ellipse(0, -r * 0.38, r, r * 0.45, 0, Math.PI * 0.12, Math.PI * 0.88); g.stroke();
-  }
-  if (things.includes('bell')) {
-    const by = r * 0.18, br = r * 0.2;
-    const gr = g.createRadialGradient(-br * 0.35, by - br * 0.35, 0, 0, by, br);
-    gr.addColorStop(0, '#fff3b8'); gr.addColorStop(0.5, '#e6b83e'); gr.addColorStop(1, '#8a6410');
-    g.fillStyle = gr; g.beginPath(); g.arc(0, by, br, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = '#5a3d08'; g.lineWidth = Math.max(1, br * 0.15);
-    g.beginPath(); g.moveTo(-br * 0.5, by + br * 0.25); g.lineTo(br * 0.5, by + br * 0.25); g.stroke();
-  }
+  drawPurlThings(g, 62 * a.scale * k, things, { fur: furAt(dollPic('purl'), a.x, a.y - 24) });
   g.restore();
 }
 
@@ -943,7 +929,7 @@ export function composeDoll(dollId, outfit, k, opts = {}) {
   }
   const A = anchors(dollId);
   const things = dollId === 'purl' ? (opts.things || S.get().equipped.purl || []) : [];
-  if (things.length && A && !opts.silhouette) drawPurlThings(g, A, k, things);
+  if (things.length && A && !opts.silhouette) drawNeckThings(g, A, k, things);
   const labels = [];
   for (const slot of ORDER) {
     const item = outfit && outfit[slot];

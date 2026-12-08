@@ -3,6 +3,7 @@
 import { drawBall } from './yarn.js';
 import { catImage } from './catCoat.js';
 import { petPose } from './pet.js';
+import { drawPurlThings, furAt } from './purlThings.js';
 
 const IMG = {};
 const JSON_ = {};
@@ -117,7 +118,9 @@ export function drawSnow(g, fit, t) {
 // Purl sits in the basket at 0.8 scale (in basket-sprite px: x 50, y -80), checked in Pillow.
 const PURL = { x: 50, y: -80, s: 0.8 };
 const BASKET_BODY = { x: 22, y: 62, w: 468, h: 396 }; // basket-back.png's opaque box
-const PURL_NECK = { x: 190, y: 288, angle: 8, scale: 1 };
+const PURL_NECK = { x: 190, y: 296, angle: 8, scale: 1 };
+// where her chin meets her chest in each cheer frame (frame 3 tucks her head down), checked against the sprites
+const PURL_NECK_CHEER = [null, { x: 172, y: 282, angle: 4 }, null, { x: 168, y: 360, angle: 2 }];
 
 // stack geometry for a basket body box b (screen px): {s, basket:{x,y}, ground, holder:{x,y,k}, ball:{x,y,size}}
 export function stackLayout(b, holderId = 'floor', { holderGap = 0.02, holderScale = 0.85 } = {}) {
@@ -179,7 +182,7 @@ export function drawStack(g, b, opts = {}) {
     g.translate(px + pw / 2, base); g.rotate(pp.wig); g.scale(opts.mirror ? -1 : 1, br); g.translate(-(px + pw / 2), -base);
     if (opts.hop) g.translate(0, -opts.hop * b.h * 0.12);
     g.drawImage(pim, px, py, pw, pw);
-    if (things.includes('collar') || things.includes('bell')) drawPurlThings(g, px, py, ps, things);
+    if (things.includes('collar') || things.includes('bell')) drawNeckThings(g, px, py, ps, things, pim, src === IMG.purl ? null : frame);
     g.restore();
   }
   if (IMG['basket-front']) g.drawImage(IMG['basket-front'], bx, by, bs, bs);
@@ -199,26 +202,11 @@ export function catHit(canvas, clientX, clientY) {
   return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
 }
 
-function drawPurlThings(g, px, py, ps, things) {
-  const a = PURL_NECK;
-  const x = px + a.x * ps, y = py + a.y * ps, r = 62 * ps * a.scale;
+function drawNeckThings(g, px, py, ps, things, pim, frame) {
+  const a = { ...PURL_NECK, ...((frame !== null && PURL_NECK_CHEER[frame]) || {}) };
   g.save();
-  g.translate(x, y); g.rotate((a.angle * Math.PI) / 180);
-  if (things.includes('collar')) {
-    g.lineCap = 'round';
-    g.strokeStyle = '#6e1726'; g.lineWidth = r * 0.3;
-    g.beginPath(); g.ellipse(0, -r * 0.35, r, r * 0.45, 0, Math.PI * 0.12, Math.PI * 0.88); g.stroke();
-    g.strokeStyle = '#a8293d'; g.lineWidth = r * 0.2;
-    g.beginPath(); g.ellipse(0, -r * 0.38, r, r * 0.45, 0, Math.PI * 0.12, Math.PI * 0.88); g.stroke();
-  }
-  if (things.includes('bell')) {
-    const by = r * 0.18, br = r * 0.2;
-    const gr = g.createRadialGradient(-br * 0.35, by - br * 0.35, 0, 0, by, br);
-    gr.addColorStop(0, '#fff3b8'); gr.addColorStop(0.5, '#e6b83e'); gr.addColorStop(1, '#8a6410');
-    g.fillStyle = gr; g.beginPath(); g.arc(0, by, br, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = '#5a3d08'; g.lineWidth = Math.max(1, br * 0.15);
-    g.beginPath(); g.moveTo(-br * 0.5, by + br * 0.25); g.lineTo(br * 0.5, by + br * 0.25); g.stroke();
-  }
+  g.translate(px + a.x * ps, py + a.y * ps); g.rotate((a.angle * Math.PI) / 180);
+  drawPurlThings(g, 62 * ps * a.scale, things, { flat: 0.4, fur: furAt(pim, a.x, a.y - 22) });
   g.restore();
 }
 
