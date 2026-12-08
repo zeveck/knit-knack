@@ -141,4 +141,4 @@ Order: these land before changes 2 and 3 are built.
 - [x] #7 the collar read as a grin/mustache (a thin up-curved arc under her mouth): now a shaded band thickest at the front, thinning round the sides, stitched, fur over its top edge, gold ring with the bell hanging from it; lower and flatter in the basket, per-cheer-frame neck spots (frame 3 tucks her head down). Shared game/src/purlThings.js (8d6f219). Art-only proof: bag Purl tab phone 411x796@2.625 + desktop 1280x800, Doll Shelf (dress purl), room, all 5 basket poses; three coats; no console errors. No replays (play unaffected).
 - [x] Fresh review (Sonnet): no must/should-fix; 3 nits (shadow blur at high DPR, per-frame draw cost, collar tail near the raised paw in cheer 1), left as is
 
-- [ ] Publish
+- [x] Published 2026-12-08 (deploy of 8dee1ae, then 88f7cff: pages.yml moved to the current two-job template); live check phone 411x796@2.625 + desktop 1280x800, Purl tab and Doll Shelf, no errors; issue #7 closed by the push. Gallery and plans card unchanged (same title, tagline, card).
