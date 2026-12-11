@@ -72,6 +72,23 @@ You're a calm, clever knitter in a cozy lamplit nook. You turn balls of yarn int
 | Mute | M | Speaker button |
 | Report a bug | Ctrl+Shift+F | "Report a bug" in the menu |
 
+**Gamepad** (request 13; buttons by position, shown with each controller's own names, PS5 first). On the knitting screens it knits; everywhere else the stick or d-pad moves a bright highlight between the screen's own buttons.
+
+| Action | Gamepad |
+|---|---|
+| Knit one stitch | Bottom (✕), L1, R1, L2 or R2: one stitch a press, so thumbs and fingers can take turns over hundreds of stitches. Holding one knits only with Hold to knit on |
+| Rip back | Left (□); hold to keep ripping, 5 a second |
+| Yarns and the screen's other buttons | Top (△) or the d-pad highlights them, stick or d-pad moves, bottom presses (then the next press knits again), right (○) or top goes back to knitting. The left stick alone never highlights, so a bump while knitting does nothing |
+| Zoom; scroll; turn a piece in its close-up | Right stick |
+| "Use it", "Look" or "Undo", while it shows | Create / View |
+| Pet the cat | Press either stick in |
+| Start | Bottom or Options on the title; the first press only wakes the controller |
+| Menus and every other screen | Stick or d-pad moves, bottom presses, right (○) goes back, Options opens or closes the menu, L1 / R1 change tab (chapter, bag, gallery), L2 / R2 the next page or doll. Sliders: left and right |
+| While knitting, ○ | Opens the menu, as Escape does (a slip off ✕ shouldn't leave the piece) |
+| The cozy room | ✕ takes or puts down, stick or d-pad moves it, ○ puts it back, □ turns, △ looks closer, R2 puts away |
+| Typing (a name, RESET) | ✕ on the box opens an on-screen keyboard |
+| Unplugged | "Controller disconnected" until it's back, or a key or tap |
+
 **Touch**
 
 | Action | Touch |

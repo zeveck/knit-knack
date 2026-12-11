@@ -19,6 +19,8 @@ import * as finished from './finished.js';
 import * as gallery from './gallery.js';
 import { openMenu, setMenuHooks } from './menu.js';
 import * as features from './features.js';
+import { tick as padTick } from './padplay.js';   // playing with a controller
+import { pad, lastInput } from './gamepad.js';
 import { initHistory, tick as historyTick } from './history.js';
 import { bakeGallery, pieceLayer } from './worn.js';
 import * as room from './room.js';
@@ -40,6 +42,7 @@ function visibleName() {
 // a tiny always-on loop: logs the frame, and draws the small always-moving things (title, basket slot, finish)
 function loop(t) {
   logFrame(visibleName());
+  try { padTick(t); } catch (e) { console.error(e); }
   try { historyTick(); } catch (e) { console.error(e); }
   try {
     const sc = currentScreen();
@@ -197,7 +200,7 @@ function grabScreen() {
 
 function reportState() {
   const k = currentScreen() === 'knit' ? knit.knitState() : {};
-  return { screen: currentScreen(), sheet: openSheetName(), pattern: k.pattern || null, row: k.row || null, stitch: k.stitch ?? null, yarn: k.yarn || null, mode: k.mode || null, edition: k.edition ?? null, section: k.section ?? null, step: k.step ?? null };
+  return { input: lastInput() === 'gamepad' ? `gamepad: ${pad.id}` : lastInput(), screen: currentScreen(), sheet: openSheetName(), pattern: k.pattern || null, row: k.row || null, stitch: k.stitch ?? null, yarn: k.yarn || null, mode: k.mode || null, edition: k.edition ?? null, section: k.section ?? null, step: k.step ?? null };
 }
 
 // ---------------------------------------------------------------- the debug hook
@@ -221,6 +224,7 @@ window.__game = {
       previewCard: k.previewCard || { doll: null, visible: false, rect: null }, fitBox: k.fitBox || null, needle: k.needle || null,
       round: k.round ?? null, section: k.section ?? null, step: k.step ?? null, stepTap: k.stepTap ?? null, needles: k.needles ?? null, frontPos: k.frontPos ?? null, ring: k.ring ?? null, edition: k.edition ?? null, drawCalls: k.drawCalls ?? null,
       tips: s.tips,
+      input: lastInput(), pad: pad.connected ? pad.id : null,
       room: room.debug.state(),
     };
   },

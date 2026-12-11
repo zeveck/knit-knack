@@ -19,8 +19,11 @@
 11. (from the Central Park Pigeon session, for its issue #58; the person: "Can we do the Knit Knack work from here?" … "My thought was mostly whether it's better to have one agent do it all because then you can verify it all works together") A Scarf for Gus: design/CHANGE_5.md
 12. `--fix all --publish --no-confirm` — #7: The cat's collar does not look like a collar (https://github.com/zeveck/knit-knack/issues/7)
 
+13. `--gamepad` — in the owner's words: "Do --gamepad everywhere"
+
 ## Settings
 
+- Gamepad: yes
 - Platform: both (default)
 - Target: web
 - 3D: no (2D)
@@ -142,3 +145,7 @@ Order: these land before changes 2 and 3 are built.
 - [x] Fresh review (Sonnet): no must/should-fix; 3 nits (shadow blur at high DPR, per-frame draw cost, collar tail near the raised paw in cheer 1), left as is
 
 - [x] Published 2026-12-08 (deploy of 8dee1ae, then 88f7cff: pages.yml moved to the current two-job template); live check phone 411x796@2.625 + desktop 1280x800, Purl tab and Doll Shelf, no errors; issue #7 closed by the push. Gallery and plans card unchanged (same title, tagline, card).
+
+## Gamepad (request 13)
+
+- [x] Built: game/src/gamepad.js (reading a controller, its names and shapes), game/src/padplay.js (what its buttons do), game/gamepad.css. Scheme in GAME_DESIGN.md "Controls". Tested with a pretend controller (PS5, Xbox, Nintendo names) at 1280x800, 390x844 and 844x390; without one, every screen checked is element for element as before but for the title's line. Published 2026-12-11.

@@ -147,6 +147,11 @@ hangs on the wall of the cozy room, growing across its pegs as you knit.
 - **Menu:** the button at the top right, or Escape or P. **Mute:** M.
 - **Your cat:** tap the cat in the basket to give it a pet. Each new game brings a cat with its own coat and knitting name; change both in Settings.
 - **Unlock everything:** a switch in Settings opens every pattern, yarn, needle, accessory and doll, if you'd rather just knit. Your earned progress is kept.
+- **On a controller:** plug in a PS5 controller (USB or Bluetooth) and press any button; Xbox and
+  others work too, with their own button names. It works best in Chrome or Edge. ✕, L1, R1, L2 and
+  R2 all knit, so your hands can take turns (or switch on Hold to knit in Settings). □ rips back,
+  △ picks a yarn, the right stick zooms, and pressing a stick in pets the cat. In menus, the stick
+  or d-pad moves, ✕ picks, ○ goes back, Options is the menu, and L1 / R1 turn the tabs.
 - On a phone, just tap: every finger knits, so two-thumb drumming works. The yarn bar is along
   the bottom, and Rip back is at the top left, out of the way of your thumbs. Your phone's back gesture steps back inside the game. You can install it
   from your browser's menu to play full screen, even offline.

@@ -159,6 +159,7 @@ export function detail(id) {
       big.classList.add('turnable'); big.tabIndex = 0; big.style.touchAction = 'pan-y'; big.style.cursor = 'grab';
       big.setAttribute('aria-label', 'The piece: drag or use the arrow keys to turn it round');
       const turn = (d) => { spin = (((spin + d) % 1) + 1) % 1; if (!raf) raf = requestAnimationFrame(draw); };
+      big._turn = turn; // (a controller's right stick)
       let px = null;
       big.addEventListener('pointerdown', (e) => { px = e.clientX; if (sv) sv.dragging = true; big.setPointerCapture && big.setPointerCapture(e.pointerId); });
       big.addEventListener('pointermove', (e) => { if (px == null) return; turn(-(e.clientX - px) / (w * 2)); px = e.clientX; });

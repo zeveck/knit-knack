@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="features.css">
 <link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="gamepad.css">
 <script src="vendor/report.js"></script>
 </head>
 <body>
@@ -44,7 +45,8 @@
       <h1 class="logo" aria-label="Knit Knack"><span class="logo-a">Knit</span><span class="logo-b">Knack</span></h1>
       <p class="logo-sub">tap, tap, tap: knit anything, one real stitch at a time</p>
     </div>
-    <button class="tap-start" id="tap-start">Tap to start</button>
+    <button class="tap-start" id="tap-start"><span class="tap-only">Tap to start</span><span class="pad-only">Press <i class="pad-b" data-b="bottom"></i> to start</span></button>
+    <p class="pad-any" id="pad-any">or press any button on a controller</p>
     <a class="title-link title-link-gallery" href="https://synapticnoise.com/" title="More games at synapticnoise.com">synapticnoise.com</a>
     <a class="title-link title-link-gh" href="https://github.com/zeveck/knit-knack" target="_blank" rel="noopener" title="Knit Knack on GitHub: how it was made">GitHub</a>
   </section>

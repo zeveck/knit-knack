@@ -14,6 +14,7 @@ import { drawNook, drawStack, stackLayout, catHit } from './scene.js';
 import { pet, noteKnitTap } from './pet.js';
 import { openPicker, openPattern, openGlossary } from './sheets.js';
 import { previewCard } from './previewCard.js';
+import { words, withButtons } from './gamepad.js';
 
 let root = null, dom = {}, work = null;
 let pattern = null, chart = null, piece = null;
@@ -44,7 +45,7 @@ function build() {
   dom.rip.innerHTML = ICON.rip + '<span>Rip back</span>';
   // Rip back top left (away from where thumbs drum), the menu top right as on every screen
   dom.top = el('header', { class: 'topbar' }, dom.rip, dom.progress, el('div', { class: 'zoom' }, dom.zoomOut, dom.zoomIn), dom.mute, dom.menu);
-  dom.hint = el('div', { class: 'hint' }, el('span', { class: 'icw', html: ICON.hand }), 'Tap anywhere to knit');
+  dom.hint = el('div', { class: 'hint' }, el('span', { class: 'icw', html: ICON.hand }), el('span', { class: 'tap-only', text: 'Tap anywhere to knit' }), el('span', { class: 'pad-only' }, withButtons('Press {bottom} to knit')));
   dom.tip = el('div', { class: 'tip', hidden: true });
   dom.workArea = el('div', { class: 'work-area' }, dom.hint, dom.tip);
   dom.basketCanvas = el('canvas');
@@ -518,8 +519,8 @@ export function knitOne({ animate = true } = {}) {
       if (res.roundEnd && !res.step && !res.finished) tip('round', 'Knitting in the round: no turning, just keep going round. Each round is one turn of the tube.');
       if (res.r % 10 === 0) sparkleRow = { r: res.r, t0: performance.now() + 120 };
       if (res.r === 1 && !chart.round) tip('turn', 'The work turns. Now you knit back the other way.');
-      if (res.r === 3 && !S.get().tips.includes('purl-hello')) tip('purl-hello', `That's ${S.catName()} in the basket, a big fan of yarn. Tap the cat for a pet.`);
-      if (res.r === (chart.round ? 3 : 2)) tip('yarn', `Tap a yarn ${layout === 'port' ? 'below' : 'on the right'} to change color, any time, on any stitch.`);
+      if (res.r === 3 && !S.get().tips.includes('purl-hello')) tip('purl-hello', `That's ${S.catName()} in the basket, a big fan of yarn. ${words('Tap the cat for a pet.', 'Press {r3} for a pet.')}`);
+      if (res.r === (chart.round ? 3 : 2)) tip('yarn', words(`Tap a yarn ${layout === 'port' ? 'below' : 'on the right'} to change color, any time, on any stitch.`, 'Press {top} to pick a yarn, any time, on any stitch.'));
       if (res.finished) S.checkUnlocks(); else afterCounts(); // unlock toasts wait for the celebration
     }
     S.saveNow();
@@ -676,7 +677,7 @@ export function tip(id, text, ms = 6500) {
   const s = S.get();
   if (s.tips.includes(id)) return false;
   s.tips.push(id); S.saveSoon();
-  dom.tip.replaceChildren(el('span', { class: 'icw', html: ICON.info }), el('span', { text }));
+  dom.tip.replaceChildren(el('span', { class: 'icw', html: ICON.info }), el('span', {}, withButtons(text)));
   dom.tip.hidden = false; dom.tip.classList.remove('out');
   clearTimeout(tipTimer);
   tipTimer = setTimeout(() => { dom.tip.classList.add('out'); setTimeout(() => { dom.tip.hidden = true; }, 450); }, ms);

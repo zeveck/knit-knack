@@ -6,6 +6,7 @@ import * as S from './state.js';
 import * as audio from './audio.js';
 import { image as sceneImage } from './scene.js';
 import { catImage, COAT_LIST } from './catCoat.js';
+import { pad, padOn, words, withButtons } from './gamepad.js';
 
 let hooks = { toggleMute: () => {}, resume: () => {}, onReset: () => {}, onSettings: () => {}, onUnlocks: () => {}, backToRoom: () => false };
 export const setMenuHooks = (h) => { hooks = { ...hooks, ...h }; };
@@ -59,7 +60,7 @@ export function openSettings() {
   const muteRow = toggle('Mute everything', 'musicMuted', () => { st.sfxMuted = st.musicMuted; audio.setMuted(st.musicMuted, st.sfxMuted); hooks.onSettings(); });
   box.append(muteRow);
   if ('vibrate' in navigator) box.append(toggle('Vibrate on each stitch', 'vibrate'));
-  box.append(toggle('Hold to knit', 'hold', null, 'Holding a key, or a finger, knits 6 stitches a second.'));
+  box.append(toggle('Hold to knit', 'hold', null, words('Holding a key, or a finger, knits 6 stitches a second.', 'Holding a button knits 6 stitches a second.')));
   box.append(toggle('Big buttons', 'big', () => hooks.onSettings()));
   // a view override: everything to play with; the earned progress is kept for when it's switched off
   box.append(toggle('Unlock everything', 'unlockAll', () => { S.setUnlockAll(st.unlockAll); hooks.onUnlocks(); }, 'Every pattern, yarn, needle, doll and more, to play with. Switch it off to go back to what you have earned.'));
@@ -115,7 +116,23 @@ export function openHowTo() {
     mk(drawFinish, 'Finish, display, unlock', 'Finish a piece and display it on your gallery wall. Every piece you finish opens the next pattern, and stitches unlock needles, yarns and more. The menu is always at the top right.'),
   );
   const keys = el('p', { class: 'keys-list howto-keys', html: '<kbd>Space</kbd> <kbd>Enter</kbd> <kbd>K</kbd> knit · <kbd>Backspace</kbd> <kbd>U</kbd> rip back · <kbd>1</kbd>–<kbd>4</kbd> chart yarns · <kbd>5</kbd>–<kbd>9</kbd> recent yarns · <kbd>Y</kbd> any yarn · <kbd>C</kbd> follow chart · <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd> zoom · <kbd>V</kbd> preview · <kbd>G</kbd> glossary · <kbd>R</kbd> read the pattern · <kbd>M</kbd> mute · <kbd>Esc</kbd> menu · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> report a bug' });
-  openSheet('howto', el('div', {}, cards, keys), { title: 'How to play' });
+  openSheet('howto', el('div', {}, pad.connected && padOn() ? padHelp() : null, cards, pad.connected && !padOn() ? padHelp() : null, keys), { title: 'How to play' });
+}
+// the controller's buttons, once one is plugged in (first, when it's what the player is using)
+function padHelp() {
+  const rows = [
+    ['{bottom} {l1} {r1} {l2} {r2}', 'knit a stitch. Any of them, so your thumbs and fingers can take turns. (To hold one instead, switch on Hold to knit in Settings.)'],
+    ['{left}', 'rip back (hold to keep ripping)'],
+    ['{top} or d-pad', 'highlight the yarns and other buttons: move to one, then {bottom}. {right} goes back to knitting'],
+    ['Right stick', 'zoom, scroll, or turn a finished piece'],
+    ['{create}', '"Use it" or "Undo", while it shows'],
+    ['{l3} or {r3}', 'pet the cat (press either stick in)'],
+    ['{l1} {r1}', 'in the book, bag and gallery: turn the tabs. {l2} {r2} the next page or doll'],
+    ['{right} / {options}', 'back / menu'],
+  ];
+  const box = el('div', { class: 'pad-help' }, el('h3', { text: 'On a controller' }), rows.map(([b, t]) => el('div', { class: 'pad-row' }, el('span', { class: 'pb' }, withButtons(b)), el('span', {}, withButtons(t)))));
+  if (!pad.standard) box.append(el('p', { class: 'keys-list', text: 'Controllers work best in Chrome or Edge.' }));
+  return box;
 }
 function bg(g) { const gr = g.createLinearGradient(0, 0, 160, 160); gr.addColorStop(0, '#7a5378'); gr.addColorStop(1, '#4a2f4d'); g.fillStyle = gr; g.fillRect(0, 0, 160, 160); }
 function v(g, x, y, s, col) { g.fillStyle = col; g.beginPath(); g.ellipse(x - s * 0.22, y, s * 0.26, s * 0.42, -0.5, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(x + s * 0.22, y, s * 0.26, s * 0.42, 0.5, 0, Math.PI * 2); g.fill(); }

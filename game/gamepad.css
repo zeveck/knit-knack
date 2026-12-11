@@ -1,0 +1,51 @@
+/* gamepad.css — playing with a controller: its button shapes, the highlight, the on-screen keyboard.
+   Nothing here shows until a controller is used (body.pad-on), but the title's one line. */
+body:not(.pad-on) .pad-only, body:not(.pad-on) .corner, .pad-on .tap-only { display: none !important; }
+
+.pad-b { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex: none; height: 1.4em; min-width: 1.4em; padding: 0; border-radius: 999px;
+  background: #221630; color: #fff6ea; box-shadow: inset 0 0 0 1.5px rgba(255, 246, 234, 0.75); font: 600 0.8em/1 'Fredoka', sans-serif; font-size: 0.8em; letter-spacing: 0.01em; white-space: nowrap; }
+.pad-b.wide { padding: 0 0.55em; }
+.pad-b svg { width: 100%; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; aspect-ratio: 1; }
+/* a button's name in the corner of the thing it presses */
+.pad-host { position: relative; }
+.pad-b.corner { position: absolute; z-index: 3; left: -5px; top: -7px; font-size: 13px; pointer-events: none; height: 20px; min-width: 20px; writing-mode: horizontal-tb; }
+.pad-b.corner svg { height: 20px; }
+.pad-b.corner.low { top: auto; bottom: -7px; }
+.pad-b.corner.end { left: auto; right: -5px; }
+.rbar .pad-b, .toast .pad-b, .chip .pad-b { margin-right: 6px; }
+
+/* the highlight */
+.pad-on .pad-focus { outline: 4px solid #ffc24a !important; outline-offset: 2px !important; box-shadow: 0 0 0 8px rgba(42, 20, 50, 0.85) !important; scroll-margin: 76px 12px 96px; z-index: 5; }
+.pad-on input[type=range].pad-focus { border-radius: 8px; }
+.pad-on .card-open.pad-focus { border-radius: 8px; }
+.pad-on .rip-btn.pad-down { background: #fff; transform: scale(0.97); }
+
+.pad-any { position: absolute; left: 0; right: 0; bottom: calc(7vh - 30px + var(--sab)); text-align: center; pointer-events: none; font-size: 15px; color: #f3e3c4; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); }
+@media not all and (hover: hover) and (pointer: fine) { .pad-any { display: none; } }
+
+/* How to play */
+.pad-help { background: var(--cream); border-radius: 16px; padding: 12px 14px; margin: 0 0 12px; }
+.howto-cards + .pad-help { margin: 12px 0; }
+.pad-help h3 { font-size: 18px; color: var(--plum); margin-bottom: 6px; }
+.pad-row { display: grid; grid-template-columns: 128px 1fr; gap: 10px; font-size: 15px; line-height: 1.35; padding: 4px 0; }
+.pad-row .pb { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; align-content: flex-start; white-space: pre-wrap; }
+
+/* the room, with a thing in hand */
+.pad-hint { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 6400; pointer-events: none; white-space: pre; background: rgba(34, 22, 46, 0.9); color: var(--cream); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 15px; box-shadow: var(--shadow-sm); }
+@media (max-width: 480px) { .pad-hint { font-size: 13px; padding: 6px 10px; } }
+
+/* the on-screen keyboard */
+.pad-osk { position: fixed; left: 50%; bottom: calc(10px + var(--sab)); transform: translateX(-50%); z-index: 70; width: min(560px, 96vw); padding: 10px; border-radius: 18px; background: var(--night-2); color: var(--cream); box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6); }
+.osk-text { background: var(--paper); color: var(--ink); border-radius: 10px; padding: 6px 12px; font-size: 18px; font-weight: 600; min-height: 36px; margin-bottom: 8px; white-space: pre-wrap; }
+.osk-row { display: flex; gap: 5px; margin-top: 5px; justify-content: center; }
+.osk-row button { flex: 1; min-width: 0; height: 38px; border: 0; border-radius: 9px; background: rgba(251, 244, 230, 0.16); color: var(--cream); font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.osk-row button.on { background: var(--sage-dk); }
+@media (max-height: 460px) { .osk-row button { height: 32px; } }
+
+.pad-lost { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: rgba(20, 10, 28, 0.6); }
+.pad-lost > div { background: var(--paper); color: var(--ink); border-radius: 22px; padding: 22px 28px; text-align: center; max-width: 88vw; box-shadow: var(--shadow); }
+.pad-lost h2 { color: var(--plum); font-size: 24px; margin-bottom: 6px; }
+.tabs .pad-b.corner { top: -2px; }
+.rbar .pad-b { margin-right: 0; }
+.tap-start .pad-b, .hint .pad-b { margin: -0.2em 0.1em 0; }
+.room-screen.side .tab .pad-b.corner { top: -3px; }

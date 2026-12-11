@@ -21,6 +21,7 @@ import { store as scarfStore } from './scarfStore.js';
 import { init as scarfInit, goalText, statText } from './scarf.js';
 import { lastPassed, goalAfter, slotCard, fmtLen, FACTS } from './scarfFacts.js';
 import { NEEDLE_STYLES } from './work.js';
+import { words, withButtons } from './gamepad.js';
 import { drapePath, hitAreas, bakeScarf, drawScarfIcon, stageOf, stageRank, stageLine, forgetStrip } from './roomScarf.js';
 
 let root = null, menuFn = () => {};
@@ -687,7 +688,7 @@ function showTip() {
   if (s.tips.includes('room') || FILL) return;
   s.tips.push('room'); S.saveSoon();
   const cv = el('canvas', { width: 120, height: 96 });
-  const card = el('div', { class: 'room-tip howto-card', role: 'note' }, cv, el('div', {}, el('h3', { text: 'Your cozy room' }), el('p', { text: 'Drag things from Your things into the room. Tap one to bring it forward.' })));
+  const card = el('div', { class: 'room-tip howto-card', role: 'note' }, cv, el('div', {}, el('h3', { text: 'Your cozy room' }), el('p', {}, withButtons(words('Drag things from Your things into the room. Tap one to bring it forward.', 'Pick something in Your things and press {bottom} to take it, move it with the stick or the d-pad, and {bottom} again to put it down.')))));
   root.append(card); tipOpen = true;
   requestAnimationFrame(() => drawTipArt(cv));
   const close = () => { tipOpen = false; card.classList.add('out'); setTimeout(() => card.remove(), 250); removeEventListener('pointerdown', close, true); removeEventListener('keydown', close, true); };
@@ -1307,6 +1308,21 @@ addEventListener('resize', () => { if (here() && dom) { cancelHeld(true); desele
 document.addEventListener('visibilitychange', () => { if (document.hidden && held) cancelHeld(true); });
 onSheet((open) => { if (open && held) cancelHeld(true); if (open) clearPress(); });
 for (const ev of ['kk-unlocks', 'kk-cat']) addEventListener(ev, () => { if (here() && dom) render(); });
+
+// ---------------------------------------------------------------- for the controller (padplay.js)
+export const padHeld = () => !!(held && held.via === 'key');
+// a thing waiting for a tap on its place ("Place it") goes into the hand, to move as with the keys
+export function padTakeUp() {
+  if (!armed || !dom || held) return false;
+  const { ref, entry } = armed;
+  disarm(); dom.msg.classList.remove('show');
+  if (!entry) keyPickFromTray(ref);
+  else if (startHold(ref, 'key')) keyShow(entry.surface, entry.t);
+  return true;
+}
+export function padPutBack() { if (padHeld()) cancelHeld(); }
+export const padDeselect = () => deselect();
+export function padBarMoved() { if (dom && dom.bar && selected) placeBar(); }
 
 // ---------------------------------------------------------------- the debug hook
 export const debug = {

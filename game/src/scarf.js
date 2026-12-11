@@ -18,6 +18,7 @@ import { renderSwatch } from './work.js';
 import { store, scarfChart, segmentChart, scarfRowSpec, SCARF_PATTERNS, WIDTH, SCARF_W_CM, CHUNK } from './scarfStore.js';
 import { MILESTONES, SOMEDAY, GOALS, FACTS, factSlots, slotCard, goalAfter, lastPassed, fmtLen } from './scarfFacts.js';
 import { setScarfSource } from './worn.js';
+import { words } from './gamepad.js';
 
 let root = null, dom = {}, work = null, chart = null, layout = '', built = false;
 let lastTapT = -1e9, menuFn = () => {}, rafOn = false, backdrop = null, backdropKey = '';
@@ -471,7 +472,7 @@ async function enter() {
   audio.music('scarf'); audio.ambience(false);
   toasts.anchor(dom.progress); toasts.hold(false); toasts.pump();
   if (!rafOn) { rafOn = true; requestAnimationFrame(loop); }
-  if (!store.n) { audio.play('caston'); showChip('Cast on 12 stitches. Tap to knit!', store.current); }
+  if (!store.n) { audio.play('caston'); showChip(words('Cast on 12 stitches. Tap to knit!', 'Cast on 12 stitches. Press to knit!'), store.current); }
 }
 function leave() {
   entering++; fromRoom = false;
