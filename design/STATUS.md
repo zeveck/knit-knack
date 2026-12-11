@@ -149,3 +149,9 @@ Order: these land before changes 2 and 3 are built.
 ## Gamepad (request 13)
 
 - [x] Built: game/src/gamepad.js (reading a controller, its names and shapes), game/src/padplay.js (what its buttons do), game/gamepad.css. Scheme in GAME_DESIGN.md "Controls". Tested with a pretend controller (PS5, Xbox, Nintendo names) at 1280x800, 390x844 and 844x390; without one, every screen checked is element for element as before but for the title's line. Published 2026-12-11.
+
+## Fix (request 14): issue #10, then publish
+
+14. (2026-12-11, the owner: "Let's file and fix those older bugs you found.") — #10: Finish screen shows "null" above its buttons (https://github.com/zeveck/knit-knack/issues/10)
+
+- [x] finished.js: the Gus note is added only when there is one, so nothing writes "null". Checked: a Garter Dishcloth knitted to the finish screen shows no "null", no errors. Text-only change, no replays. Published 2026-12-11.

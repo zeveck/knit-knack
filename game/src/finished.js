@@ -78,7 +78,7 @@ function enter(id) {
   ui.replaceChildren(
     el('h2', { text: pat.name }),
     el('div', { class: 'facts', text: `${fmt(gal.yarns.length)} stitches · ${used.length} yarn${used.length > 1 ? 's' : ''}: ${names}` }),
-    pat.id === GUS_PATTERN && gusScarfSent() ? el('div', { class: 'facts gus-note', text: 'Gus will be wearing it the next time you play Central Park Pigeon in this browser.' }) : null,
+    ...(pat.id === GUS_PATTERN && gusScarfSent() ? [el('div', { class: 'facts gus-note', text: 'Gus will be wearing it the next time you play Central Park Pigeon in this browser.' })] : []),
   );
   btns = el('div', { class: 'btns' });
   const display = el('button', { class: 'btn primary big', text: 'Display it' });
