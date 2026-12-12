@@ -155,3 +155,10 @@ Order: these land before changes 2 and 3 are built.
 14. (2026-12-11, the owner: "Let's file and fix those older bugs you found.") — #10: Finish screen shows "null" above its buttons (https://github.com/zeveck/knit-knack/issues/10)
 
 - [x] finished.js: the Gus note is added only when there is one, so nothing writes "null". Checked: a Garter Dishcloth knitted to the finish screen shows no "null", no errors. Text-only change, no replays. Published 2026-12-11.
+
+## Fix (request 15): issues #11 and #12, then publish
+
+15. `/gamegen --fix #11 #12 --publish --no-confirm` (2026-12-12; #9, the Gus hats crossover, left to Central Park Pigeon's side) — #11: After going Back to the title, Enter and Space no longer start the game (https://github.com/zeveck/knit-knack/issues/11); #12: Gallery close-up: arrow keys flip the wall instead of turning the piece (https://github.com/zeveck/knit-knack/issues/12)
+
+- [x] #11 main.js: the title sets its keys again each time it opens (every other screen clears the key handler as it closes). Checked in play: title → Enter → knitting → Back → book → Back → title, then Enter, Space and K each start the game again; on the old code the same Enter did nothing. Code around play, not in it: no replays.
+- [x] #12 gallery.js turnCloseUp(), used by the gallery's keys and the room's: while a close-up is open, the arrow keys turn a piece knit in the round, whatever has focus (not while typing its name), and never page the wall behind it. Checked in play: a Rolled-Brim Beanie knitted, displayed, opened; ArrowRight x6 and ArrowLeft redraw it turned; the wall is on the same page after closing; no errors. No play code touched: no replays.
