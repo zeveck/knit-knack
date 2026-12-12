@@ -1,6 +1,6 @@
 // gallery.js — the Gallery Wall (pegs laid out by code, pages, a plaque, Lights out), the Basket tab,
 // and the piece close-up (rename, Knit again, Take down / Display it). Doll Shelf is go('dolls').
-import { el, ICON, go, registerScreen, openSheet, closeSheet, fmt, currentScreen } from './ui.js';
+import { el, ICON, go, registerScreen, openSheet, closeSheet, fmt, currentScreen, openSheetName } from './ui.js';
 import { setKeyHandler } from './input.js';
 import { fmtLen } from './scarfFacts.js';
 import * as S from './state.js';
@@ -124,6 +124,16 @@ function renderBasket() {
   });
 }
 
+// The close-up's arrow keys, whatever has focus in it (the screens' own key handlers hear them
+// first): turn a piece knit in the round. True when it turned one.
+export function turnCloseUp(e) {
+  if (openSheetName() !== 'piece' || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return false;
+  const big = document.querySelector('#sheet-layer .big.turnable');
+  if (!big || !big._turn) return false;
+  big._turn(e.key === 'ArrowLeft' ? 1 / 24 : -1 / 24);
+  return true;
+}
+
 // the piece close-up (also the room's Look closer)
 export function detail(id) {
   const g = S.galleryById(id); const p = g && S.patternById(g.pattern);
@@ -187,6 +197,8 @@ registerScreen('gallery', {
     render();
     setKeyHandler((e) => {
       if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { menuFn(); return true; }
+      // a close-up is open: the arrow keys turn the piece (or do nothing), never page the wall behind it
+      if (openSheetName() && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { turnCloseUp(e); return true; }
       if (e.key === 'ArrowRight') { page++; render(); return true; }
       if (e.key === 'ArrowLeft') { page = Math.max(0, page - 1); render(); return true; }
       if (e.key === 'm' || e.key === 'M') { window.__game && window.__game.toggleMute(); return true; }

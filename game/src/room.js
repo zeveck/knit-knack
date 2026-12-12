@@ -15,7 +15,7 @@ import { loadDolls, composeDoll, dressedDoll, outfitOf, dollSize, DOLL_NAMES, dr
 import { renderSwatch } from './work.js';
 import { recordChart, pieceRender } from './render.js';
 import { plushPiece } from './plush.js';
-import { detail as galleryDetail } from './gallery.js';
+import { detail as galleryDetail, turnCloseUp } from './gallery.js';
 import { coatNow } from './catCoat.js';
 import { store as scarfStore } from './scarfStore.js';
 import { init as scarfInit, goalText, statText } from './scarf.js';
@@ -1149,6 +1149,7 @@ function keyPut() {
 }
 function onKey(e) {
   if (!here()) return false;
+  if (turnCloseUp(e)) return true;
   if (held && held.via === 'key') {
     const f = R.sizeOf(held.ref).foot;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (R.SURFACES[held.sid].kind === 'line') keyShow(held.sid, held.t + (e.key === 'ArrowLeft' ? -f : f)); return true; }
