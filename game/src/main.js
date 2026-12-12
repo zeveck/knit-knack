@@ -1,5 +1,5 @@
 // main.js — boot, the screen router wiring, the always-on frame logger, the debug hook (window.__game).
-import { go, registerScreen, currentScreen, openSheetName, initSheets, closeSheet, notice } from './ui.js';
+import { go, registerScreen, currentScreen, openSheetName, initSheets, closeSheet, notice, onScreenChange } from './ui.js';
 import { initInput, setKeyHandler, releaseHolds } from './input.js';
 import * as S from './state.js';
 import * as audio from './audio.js';
@@ -144,7 +144,10 @@ async function boot() {
     S.saveSoon();
   };
   titleEl.addEventListener('pointerdown', start);
-  setKeyHandler((e) => { if (currentScreen() === 'title' && (e.key === ' ' || e.key === 'Enter' || e.key === 'k' || e.key === 'K')) { start(e); return true; } return false; });
+  const titleKeys = (e) => { if (currentScreen() === 'title' && (e.key === ' ' || e.key === 'Enter' || e.key === 'k' || e.key === 'K')) { start(e); return true; } return false; };
+  setKeyHandler(titleKeys);
+  // every other screen clears the key handler as it closes, so coming back to the title sets it again
+  onScreenChange((name) => { if (name === 'title') setKeyHandler(titleKeys); });
   // the first tap or key anywhere starts the audio (the title's tap normally does)
   const firstInput = () => { audio.unlock(); applySettings(); };
   document.addEventListener('pointerdown', firstInput, { capture: true, once: true });
