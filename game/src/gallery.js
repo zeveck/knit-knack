@@ -197,8 +197,8 @@ registerScreen('gallery', {
     render();
     setKeyHandler((e) => {
       if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { menuFn(); return true; }
-      // a close-up is open: the arrow keys turn the piece (or do nothing), never page the wall behind it
-      if (openSheetName() && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { turnCloseUp(e); return true; }
+      // a sheet is open: the arrow keys turn a close-up's piece, or are left to the sheet (a slider), never page the wall behind it
+      if (openSheetName() && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return turnCloseUp(e);
       if (e.key === 'ArrowRight') { page++; render(); return true; }
       if (e.key === 'ArrowLeft') { page = Math.max(0, page - 1); render(); return true; }
       if (e.key === 'm' || e.key === 'M') { window.__game && window.__game.toggleMute(); return true; }
