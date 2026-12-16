@@ -79,7 +79,7 @@ function renderBook() {
   const gusP = gusOffered() && S.patternById(GUS_PATTERN);
   if (!gusP && chapter === GUS_TAB) chapter = 1;
   if (gusP) {
-    const t = el('button', { class: 'tab gus-tab' + (chapter === GUS_TAB ? ' on' : ''), role: 'tab', 'aria-selected': chapter === GUS_TAB ? 'true' : 'false', 'aria-label': 'For Gus, from Central Park Pigeon' }, el('span', { class: 'n', text: '★' }), el('span', { class: 'nm', text: 'For Gus' }));
+    const t = el('button', { class: 'tab gus-tab' + (chapter === GUS_TAB ? ' on' : ''), role: 'tab', 'aria-selected': chapter === GUS_TAB ? 'true' : 'false', 'aria-label': 'For Gus and Dove, from Central Park Pigeon' }, el('span', { class: 'n', text: '★' }), el('span', { class: 'nm', text: 'For Gus/Dove' }));
     t.addEventListener('click', () => { if (chapter !== GUS_TAB) { chapter = GUS_TAB; audio.play('page'); renderBook(); } });
     tabs.append(t);
   }
@@ -87,8 +87,8 @@ function renderBook() {
   const cards = el('div', { class: 'cards' });
   const unlockedN = S.patternsEarned();
   if (chapter === GUS_TAB) {
-    page.append(el('h2', { class: 'chapter-title', text: 'For Gus, from Central Park Pigeon' }),
-      el('p', { class: 'gus-sub', text: 'A free pattern: knit Gus a scarf in any yarns you like, and he wears it the next time you play Central Park Pigeon.' }));
+    page.append(el('h2', { class: 'chapter-title', text: 'For Gus/Dove, from Central Park Pigeon' }),
+      el('p', { class: 'gus-sub', text: 'A free pattern: knit a scarf for Gus or Dove in any yarns you like. Either of them can wear it the next time you play Central Park Pigeon.' }));
     cards.append(card(gusP, 0, 1));
   } else {
     page.append(el('h2', { class: 'chapter-title', text: `${chapter}. ${S.CHAPTERS[chapter - 1]}` }));

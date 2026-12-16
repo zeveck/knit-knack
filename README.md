@@ -52,13 +52,13 @@ Every pattern is a real one you could knit, with a full written pattern behind
 |---|---|
 | ![The Colorwork chapter of the Pattern Book, with a Fair Isle coaster, a heart pillow, a strawberry pouch and more](media/screenshots/book.jpg) | ![The written pattern for the Snowflake Mitten, row by row](media/screenshots/read-the-pattern.jpg) |
 
-## A Scarf for Gus
+## A Scarf for Gus/Dove
 
 Play [Central Park Pigeon](https://centralparkpigeon.synapticnoise.com) in the same browser and
-the book gets an eighth tab, ★ For Gus, with a free pattern: **A Scarf for Gus**, a little garter-stripe
-scarf for that game's pigeon hero. Knit it in any yarns you like (change yarn on any stitch),
-and the next time you play Central Park Pigeon, Gus is wearing it, stitch for stitch. Knit
-another and he swaps to the new one. It sits outside the book's 47 and doesn't count toward them.
+the book gets an eighth tab, ★ For Gus/Dove, with a free pattern: **A Scarf for Gus/Dove**, a little
+garter-stripe scarf for that game's two pigeons. Knit it in any yarns you like (change yarn on any
+stitch), and the next time you play Central Park Pigeon it's in the Nest wardrobe, stitch for stitch,
+for whichever bird you're flying. Knit another and it swaps to the new one. It sits outside the book's 47 and doesn't count toward them.
 
 ## Yarn
 
