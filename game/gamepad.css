@@ -21,7 +21,7 @@ body:not(.pad-on) .pad-only, body:not(.pad-on) .corner, .pad-on .tap-only { disp
 .pad-on .rip-btn.pad-down { background: #fff; transform: scale(0.97); }
 
 .pad-any { position: absolute; left: 0; right: 0; bottom: calc(7vh - 30px + var(--sab)); text-align: center; pointer-events: none; font-size: 15px; color: #f3e3c4; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); }
-@media not all and (hover: hover) and (pointer: fine) { .pad-any { display: none; } }
+@media not all and (hover: hover) and (pointer: fine) { html:not(.pc) .pad-any { display: none; } }
 
 /* How to play */
 .pad-help { background: var(--cream); border-radius: 16px; padding: 12px 14px; margin: 0 0 12px; }

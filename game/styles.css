@@ -465,7 +465,7 @@ gh-feedback { font-family: 'Fredoka', sans-serif; }
 .gold-ribbon { width: 54px; height: 82px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); background: linear-gradient(#fff0b8, #e6b83e 45%, #a8781a); filter: drop-shadow(0 3px 4px rgba(0,0,0,.3)); animation: flip 0.9s ease both; }
 
 /* touch screens: the keyboard list in How to play is for keyboards */
-@media (pointer: coarse) and (hover: none) { .howto-keys { display: none; } }
+@media (pointer: coarse) and (hover: none) { html:not(.pc) .howto-keys { display: none; } }
 .card h3, .card .tech { text-wrap: balance; }
 
 /* title-screen links (gallery lower-left, GitHub lower-right) */
