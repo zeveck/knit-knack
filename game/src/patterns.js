@@ -3,7 +3,7 @@
 // shape, stitch, color, cables, parts}. The three layers are built with patternKit.js from a
 // silhouette (ASCII art whose letters are the color slots), a texture and motifs, and every
 // one is checked by tools/check-patterns.mjs with chart.js (the code the game runs).
-import { knit, pic, rect, widths, symmetric, mirror, polygon, stretch, tile, framed, motif, TEX, rsCells, Round, ribOps, hatChart, sockChart, mittenChart } from './patternKit.js';
+import { knit, pic, rect, widths, symmetric, mirror, polygon, stretch, tile, framed, motif, TEX, rsCells, Round, ribOps, hatChart, sockChart, mittenChart, crownRounds, GATHER } from './patternKit.js';
 import { parseChart, rowWording } from './chart.js';
 
 // ---------------------------------------------------------------- suggested yarn colors
@@ -93,7 +93,11 @@ const BLURB = {
 "yoke-sweater": "A cozy cream sweater with a cranberry diamond yoke.",
 "cabled-cardigan": "A honey cardigan with cables up the front and brown buttons.",
 "heirloom-afghan": "A big cream afghan with Fair Isle, bobbles and cables: everything you know.",
-"gus-scarf": "A little striped scarf for Gus or Dove, the pigeons from Central Park Pigeon. Knit it in any yarns you like."
+"gus-scarf": "A little striped scarf for Gus or Dove, the pigeons from Central Park Pigeon. Knit it in any yarns you like.",
+"gus-hat-daisy": "A headband of white daisies, pigeon-sized. It brings spring to Central Park.",
+"gus-hat-straw": "A sun hat with a wide brim and a coral band, pigeon-sized. It brings summer to Central Park.",
+"gus-hat-acorn": "A rust beanie with an acorn on top, pigeon-sized. It brings autumn to Central Park.",
+"gus-hat-santa": "A tall red hat with a white brim and pom-pom, pigeon-sized. It brings snow to Central Park."
 };
 
 const P = [];
@@ -993,7 +997,58 @@ add({ id: 'gus-scarf', name: 'A Scarf for Gus/Dove', chapter: 2, technique: 'Gar
   notes: ['Finish it and it waits in the Nest wardrobe the next time you play Central Park Pigeon in this browser, for Gus or Dove, in exactly the yarns you knit it in. Change yarns on any stitch you like: they wear every one.'],
   slots: { A: Y('orange', 'wool', 'Main'), B: Y('cream', 'wool', 'Stripe'), C: Y('charcoal', 'wool', 'Edge stripe') } },
 knit(rect(12, 40)).texture('garter').colors((r) => (r === 5 || r === 6 || r === 35 || r === 36 ? 'C' : r === 9 || r === 10 || r === 31 || r === 32 ? 'B' : null)));
-export const EXTRAS = [P.pop()];
+
+// The seasonal hats for the same two pigeons (knit-knack #9): each brings its season to their park while it's worn.
+{
+  const FOR = 'Finish it and one of the pigeons in Central Park Pigeon puts it on the next time you play in this browser, in the yarns you knit it in. While it\'s worn, it brings';
+  const DAISY = ['.B.B....', 'BBBBB...', '.BCB....', 'BBBBB...', '.B.B....'];   // 8 sts x 5 rnds, 6 round the band
+  const b = new Round(48).castOn(Array.from({ length: 48 }, (_, i) => i)).needle({ kind: 'circular', len: 16 }).join('A');
+  b.rounds(2, (j, i) => (i ? 'k' : 'p'), { slot: 'A' });
+  b.rounds(5, () => 'k', { slot: (j, s, i) => { const c = DAISY[i][j % 8]; return c === '.' ? 'A' : c; } });
+  b.rounds(2, (j, i) => (i ? 'p' : 'k'), { slot: 'A' });
+  add({ id: 'gus-hat-daisy', name: 'A Daisy Band for Gus/Dove', chapter: 3, technique: 'Stranded daisies in the round', ...ED2,
+    source: 'Stockinette in the round between purl rounds, with a stranded daisy (8 sts x 5 rnds) worked 6 times', repeat: { width: 8, edges: 0, rows: 5 },
+    wear: { slot: 'head', fit: 'band' }, kind: 'ring', gauge: CHUNKY, notes: [`${FOR} spring to the park.`, JOG],
+    finishing: 'Finishing: weave in the ends and block lightly.',
+    slots: { A: Y('sage'), B: Y('cream', 'wool', 'Petals'), C: Y('honey', 'wool', 'Daisy centers') } },
+  roundPiece(b.def()));
+
+  // the sun hat: a wide garter brim, decreased all at once to the band, then the crown
+  const h = new Round(64).castOn(Array.from({ length: 64 }, (_, i) => i)).needle({ kind: 'circular', len: 16 }).join('A');
+  h.section('Brim');
+  h.rounds(5, (j, i) => (i % 2 ? 'k' : 'p'), { slot: 'A' });
+  h.work('kk<'.repeat(16), { slot: 'A' });
+  h.section('Band and body');
+  h.rounds(6, () => 'k', { slot: (j, s, i) => (i < 2 ? 'B' : 'A') });
+  h.section('Crown');
+  const at = h.r + 1;
+  crownRounds(h, 8, { everyOther: 1, slot: 'A' });
+  h.needles.push({ from: at, kind: 'dpn', n: 4, counts: [12, 12, 12, 12] });
+  h.gather(GATHER(h.count()), 'A');
+  add({ id: 'gus-hat-straw', name: 'A Sun Hat for Gus/Dove', chapter: 2, technique: 'A wide brim, in the round', ...ED2,
+    source: 'Garter brim in the round over 64 sts, decreased evenly to 48 (*k2, k2tog), stockinette body with a band, crown decreased in 8 wedges and gathered', repeat: { width: 1, edges: 0, rows: 2 },
+    wear: { slot: 'head', fit: 'dome' }, kind: 'dome', gauge: CHUNKY, notes: [`${FOR} summer to the park.`, JOG],
+    finishing: 'Finishing: weave in the ends. Block the brim flat over a plate.',
+    slots: { A: Y('honey', 'cotton'), B: Y('coral', 'cotton', 'Hat band') } },
+  roundPiece(h.def()));
+
+  add({ id: 'gus-hat-acorn', name: 'An Acorn Beanie for Gus/Dove', chapter: 2, technique: 'Ribbed brim and an acorn, in the round', ...ED2,
+    source: '2x2 rib brim, stockinette body with a stripe, crown decreased in 8 wedges and gathered, all in the round', repeat: { width: 4, edges: 0, rows: 1, at: 2 },
+    wear: { slot: 'head', fit: 'dome' }, kind: 'dome', gauge: CHUNKY, touch: { kind: 'pompom', at: 'top', slot: 'C' }, notes: [`${FOR} autumn to the park.`, JOG],
+    finishing: 'Finishing: make a small, tight pom-pom in C for the acorn and sew it to the gathered top. Weave in the ends.',
+    slots: { A: Y('rust'), B: Y('cream', 'wool', 'Brim and stripe'), C: Y('brown', 'wool', 'Acorn') } },
+  roundPiece(hatChart({ co: 48, brim: [4, ribOps('kkpp')], body: [5, () => 'k'], crown: { wedges: 8, everyOther: 2 },
+    slot: (j, s, i, part) => (part === 'brim' || (part === 'body' && i === 3) ? 'B' : 'A') })));
+
+  add({ id: 'gus-hat-santa', name: 'A Santa Hat for Gus/Dove', chapter: 2, technique: 'A tall crown, in the round', ...ED2,
+    source: 'Garter brim in the round, stockinette body, a tall crown decreased in 8 wedges every other round and gathered', repeat: { width: 1, edges: 0, rows: 2 },
+    wear: { slot: 'head', fit: 'dome' }, kind: 'dome', gauge: CHUNKY, touch: { kind: 'pompom', at: 'top', slot: 'B' }, notes: [`${FOR} snow to the park.`, JOG],
+    finishing: 'Finishing: make a pom-pom in B and sew it to the gathered top. Weave in the ends.',
+    slots: { A: Y('cranberry'), B: Y('cream', 'wool', 'Brim and pom-pom') } },
+  roundPiece(hatChart({ co: 48, brim: [4, (j, i) => (i % 2 ? 'k' : 'p')], body: [5, () => 'k'], crown: { wedges: 8, everyOther: 5 },
+    slot: (j, s, i, part) => (part === 'brim' ? 'B' : 'A') })));
+}
+export const EXTRAS = P.splice(47);
 
 export const PATTERNS = P;
 export const CHAPTERS = ['First Stitches', 'Warm Things', 'Colorwork', 'Cables and Texture', 'Lace', 'Knitted Friends', 'Big Projects'];

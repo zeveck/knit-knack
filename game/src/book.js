@@ -5,7 +5,7 @@ import { setKeyHandler } from './input.js';
 import { fmtLen } from './scarfFacts.js';
 import { toggleMute } from './knit.js';
 import * as S from './state.js';
-import { GUS_PATTERN, gusOffered } from './gus.js';
+import { GUS_PATTERNS, isGus, gusOffered } from './gus.js';
 import * as audio from './audio.js';
 import * as toasts from './toasts.js';
 import { chartOf, recordChart, suggestedSlots, patternRender, silhouette, fitCanvas, cellFor } from './render.js';
@@ -16,7 +16,7 @@ let menuFn = () => {};
 export const setMenu = (fn) => { menuFn = fn; };
 let chapter = 1;
 const GUS_TAB = 8;   // the For Gus tab (after the 7 chapters; shown only for Central Park Pigeon players)
-const tabOf = (p) => (p.id === GUS_PATTERN ? GUS_TAB : p.chapter);
+const tabOf = (p) => (isGus(p.id) ? GUS_TAB : p.chapter);
 let flipQueue = [];
 
 const book = () => document.querySelector('[data-screen="book"]');
@@ -75,8 +75,8 @@ function renderBook() {
     t.addEventListener('click', () => { if (chapter !== i + 1) { chapter = i + 1; audio.play('page'); renderBook(); } });
     tabs.append(t);
   });
-  // the Central Park Pigeon crossover (gus.js): an 8th tab with A Scarf for Gus, for anyone who plays it in this browser
-  const gusP = gusOffered() && S.patternById(GUS_PATTERN);
+  // the Central Park Pigeon crossover (gus.js): an 8th tab with the scarf and hats for Gus, for anyone who plays it in this browser
+  const gusP = gusOffered() && GUS_PATTERNS.map(S.patternById).filter(Boolean);
   if (!gusP && chapter === GUS_TAB) chapter = 1;
   if (gusP) {
     const t = el('button', { class: 'tab gus-tab' + (chapter === GUS_TAB ? ' on' : ''), role: 'tab', 'aria-selected': chapter === GUS_TAB ? 'true' : 'false', 'aria-label': 'For Gus and Dove, from Central Park Pigeon' }, el('span', { class: 'n', text: '★' }), el('span', { class: 'nm', text: 'For Gus/Dove' }));
@@ -88,8 +88,8 @@ function renderBook() {
   const unlockedN = S.patternsEarned();
   if (chapter === GUS_TAB) {
     page.append(el('h2', { class: 'chapter-title', text: 'For Gus/Dove, from Central Park Pigeon' }),
-      el('p', { class: 'gus-sub', text: 'A free pattern: knit a scarf for Gus or Dove in any yarns you like. Either of them can wear it the next time you play Central Park Pigeon.' }));
-    cards.append(card(gusP, 0, 1));
+      el('p', { class: 'gus-sub', text: 'Free patterns: knit a scarf or a hat for Gus or Dove in any yarns you like. Either of them can wear it the next time you play Central Park Pigeon, and each hat brings its season to their park.' }));
+    for (const p of gusP) cards.append(card(p, 0, 1));
   } else {
     page.append(el('h2', { class: 'chapter-title', text: `${chapter}. ${S.CHAPTERS[chapter - 1]}` }));
     const list = S.BOOK.map((p, i) => ({ p, i })).filter((x) => x.p.chapter === chapter);

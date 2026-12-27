@@ -25,7 +25,7 @@ import { initHistory, tick as historyTick } from './history.js';
 import { bakeGallery, pieceLayer } from './worn.js';
 import * as room from './room.js';
 import { cleanRoom } from './roomRules.js';
-import { GUS_PATTERN, gusOffered, sendGusScarf, gusDebug } from './gus.js';   // the Central Park Pigeon crossover
+import { isGus, gusOffered, sendGus, gusDebug } from './gus.js';   // the Central Park Pigeon crossover
 
 // ---------------------------------------------------------------- the frame log (web-target.md)
 const frameLog = [];
@@ -60,7 +60,7 @@ async function loadPatterns() {
     const m = await import('./patterns.js');
     list = m.PATTERNS || m.patterns || m.default || Object.values(m).find((v) => Array.isArray(v));
     if (m.PALETTE) registerColorNames(m.PALETTE);
-    S.setExtras(m.EXTRAS || [], (id) => id === GUS_PATTERN && gusOffered());   // A Scarf for Gus: outside the book
+    S.setExtras(m.EXTRAS || [], (id) => isGus(id) && gusOffered());   // the scarf and hats for Gus: outside the book
   } catch (e) { list = null; }
   if (!Array.isArray(list) || !list.length) {
     const m = await import('./patterns-dev.js');
@@ -106,7 +106,7 @@ async function boot() {
   S.setBook(book);
   // (Change 3) the saved room, cleaned against the book (unknown things dropped, surfaces packed); not saved until a change
   try { cleanRoom(); } catch (e) { console.warn('room', e); }
-  sendGusScarf();   // renew the Scarf for Gus cookie on every visit (Safari keeps script cookies 7 days)
+  sendGus();   // renew the Gus cookies on every visit (Safari keeps script cookies 7 days)
   // (Change 2) pieces saved before the round editions need the flat edition 1 of their patterns: fetched
   // only then, and the title waits for it a little (it's small); if it can't load they show plain swatches
   const old = [...Object.values(sv.pieces), ...sv.gallery].some((r) => isOldEdition(r, S.patternById(r.pattern)));

@@ -60,6 +60,9 @@ garter-stripe scarf for that game's two pigeons. Knit it in any yarns you like (
 stitch), and the next time you play Central Park Pigeon it's in the Nest wardrobe, stitch for stitch,
 for whichever bird you're flying. Knit another and it swaps to the new one. It sits outside the book's 47 and doesn't count toward them.
 
+The same tab has four hats, one for each season: a daisy band, a sun hat, an acorn beanie and a Santa hat. Finish
+one and it's on a pigeon's head the next time you play, in your yarns, and it brings its season to their park.
+
 ## Yarn
 
 Pick from 30 colors or mix your own, in eight kinds of yarn that each knit up differently:

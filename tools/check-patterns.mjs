@@ -51,8 +51,12 @@ const charts = new Map();
 for (const p of EXTRAS || []) {
   const ch = parseChart(p);
   if (ch.errors.length) fail(p.id, `chart: ${ch.errors.slice(0, 3).join('; ')}`);
-  if (ch.round) fail(p.id, 'the Central Park Pigeon cookie reads a flat chart');
-  if (!(ch.width >= 4 && ch.width <= 40 && ch.height >= 2 && ch.height <= 200 && ch.width * ch.height <= 3000)) fail(p.id, `${ch.width}×${ch.height} is outside the cookie's limits`);
+  const rounds = ch.height - (p.steps || []).length;
+  if (ch.round) {   // a hat (gus.js encodeHat)
+    if (!(ch.width >= 24 && ch.width <= 72 && rounds >= 6 && rounds <= 40)) fail(p.id, `${ch.width}x${rounds} is outside the hat cookie's limits (24..72 by 6..40)`);
+    if (!p.slots.B) fail(p.id, 'a hat needs slot B (its trim)');
+  } else if (!(ch.width >= 4 && ch.width <= 40 && ch.height >= 2 && ch.height <= 200 && ch.width * ch.height <= 3000)) fail(p.id, `${ch.width}x${ch.height} is outside the scarf cookie's limits`);
+  for (const [k, v] of Object.entries(p.slots)) if (!PALETTE[v.color] || !TYPES.includes(v.type)) fail(p.id, `slot ${k}: ${v.color} ${v.type}`);
   const rt = roundTrip(ch, {});
   if (rt && rt.length) fail(p.id, `written pattern doesn't read back (${rt.length})`);
   if (PATTERNS.some((q) => q.id === p.id)) fail(p.id, 'also in the book');

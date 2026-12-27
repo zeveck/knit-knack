@@ -13,12 +13,26 @@
 //   W, H     the chart's width (stitches) and height (rows), 4..40 and 2..200, W*H <= 3000
 //   yarns    each colour slot's yarn A, B, C… as 6-digit hex without '#', joined by '-' (1..8)
 //   cells    W*H slot letters, the cast-on (bottom) row first, each row left to right as seen from the front
-// The full contract: design/CHANGE_5.md.
+// The seasonal hats (knit-knack #9, central-park-pigeon #71) go the same way, a cookie each: kk_gus_hat_<daisy|straw|acorn|santa>.
+// kk_gus_hat_* value (URI-encoded):  2.<W>.<H>.<yarns>.<trim>.<rows>
+//   W, H     stitches round the widest round and rounds knit (24..72, 6..40); no join or gather
+//   yarns    as above
+//   trim     the slot letter of the pom-pom (or the acorn, the daisies' petals)
+//   rows     the rounds from the cast-on up, joined by '-': each a run-length list (A12B4…) of W stitches, a round narrower
+//            than W stretched to it; '*' = the same as the round before. Kept under 900 characters: a hat with more colour
+//            changes than that sends each round in its commonest yarn.
+// The full contract: design/CHANGE_5.md, CHANGE_6.md.
 
 import * as S from './state.js';
 import { recordChart } from './render.js';
+import { normYarn } from './yarn.js';
 
 export const GUS_PATTERN = 'gus-scarf';
+/** The hats' patterns, by the name Central Park Pigeon knows each by, and what each brings. */
+export const GUS_HATS = { 'gus-hat-daisy': 'daisy', 'gus-hat-straw': 'straw', 'gus-hat-acorn': 'acorn', 'gus-hat-santa': 'santa' };
+export const GUS_PATTERNS = [GUS_PATTERN, ...Object.keys(GUS_HATS)];
+export const isGus = (id) => GUS_PATTERNS.includes(id);
+const hatCookie = (id) => 'kk_gus_hat_' + GUS_HATS[id];
 const PLAYER_COOKIE = 'cpp_player', SCARF_COOKIE = 'kk_gus_scarf';
 const PARENT = 'synapticnoise.com';
 const YEAR = 365 * 24 * 3600;
@@ -44,7 +58,7 @@ export const cppPlayer = () => readCookie(PLAYER_COOKIE) === '1';
 /** Offer the pattern: a Central Park Pigeon player, or anyone who already started or knit one (so it never strands). */
 export function gusOffered() {
   const s = S.get();
-  return cppPlayer() || !!s.pieces[S.pieceId(GUS_PATTERN)] || s.finishedPatterns.includes(GUS_PATTERN);
+  return cppPlayer() || GUS_PATTERNS.some((id) => !!s.pieces[S.pieceId(id)] || s.finishedPatterns.includes(id));
 }
 
 const hex6 = (c) => {
@@ -82,6 +96,55 @@ export function encodeScarf(gal, pattern) {
   return `1.${W}.${H}.${yarns.join('-')}.${cells.join('')}`;
 }
 
+/** A finished hat → its cookie value, from the stitches as knit. */
+export function encodeHat(gal, pattern) {
+  const chart = recordChart(gal, pattern), W = chart.width, steps = new Set((pattern.steps || []).map((s) => s.row));
+  const yarns = [];
+  const slot = (h) => {
+    let k = yarns.indexOf(h);
+    if (k < 0 && yarns.length < 8) { yarns.push(h); k = yarns.length - 1; }
+    if (k < 0) { const a = rgb(h); let bd = Infinity; yarns.forEach((q, j) => { const b = rgb(q), d = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2; if (d < bd) { bd = d; k = j; } }); }
+    return k;
+  };
+  const rows = [];
+  for (let r = 1; r <= chart.height; r++) {
+    if (steps.has(r)) continue;
+    const st = [];
+    for (let c = 0; c < W; c++) { const i = chart.indexOf(r, c), y = i >= 0 ? gal.yarns[i] : null; if (y) st.push(slot(hex6(y.color))); }
+    if (st.length) rows.push(Array.from({ length: W }, (_, c) => st[Math.floor(((c + 0.5) * st.length) / W)]));
+  }
+  const H = rows.length;
+  if (!(W >= 24 && W <= 72 && H >= 6 && H <= 40)) return null;
+  const L = (k) => String.fromCharCode(65 + k);
+  const code = (list) => { let prev = null; return list.map((row) => { let s = '', n = 0; row.forEach((k, i) => { n++; if (row[i + 1] !== k) { s += L(k) + (n > 1 ? n : ''); n = 0; } }); const out = s === prev ? '*' : s; prev = s; return out; }).join('-'); };
+  let body = code(rows);
+  if (body.length > 900) body = code(rows.map((row) => { const n = {}; for (const k of row) n[k] = (n[k] || 0) + 1; const k = +Object.keys(n).sort((a, b) => n[b] - n[a])[0]; return row.map(() => k); }));
+  // the pom-pom's (or acorn's, or petals') yarn: the piece's own for that slot
+  const t = pattern.touch?.slot || 'B', ty = gal.slots?.[t] || normYarn(pattern.slots[t]), trim = L(slot(hex6(ty.color)));
+  return `2.${W}.${H}.${yarns.join('-')}.${trim}.${body}`;
+}
+
+/** Write (or renew) every finished hat's cookie; a hat this save has none of is cleared. */
+export function sendGusHats() {
+  const out = {};
+  for (const id of Object.keys(GUS_HATS)) {
+    const gal = latestGus(id), p = gal && S.patternById(id), name = hatCookie(id);
+    try {
+      if (!p) { if (readCookie(name) != null) document.cookie = `${name}=${cookieAttrs().replace(/Max-Age=\d+/, 'Max-Age=0')}`; continue; }
+      const v = encodeHat(gal, p);
+      if (v) { document.cookie = `${name}=${encodeURIComponent(v)}${cookieAttrs()}`; out[GUS_HATS[id]] = v; }
+    } catch (e) { console.warn('gus hat', id, e); }
+  }
+  return out;
+}
+/** Everything knit for the pigeons (at boot, and as one is finished). */
+export function sendGus() { sendGusScarf(); sendGusHats(); }
+
+/** The latest finished piece of a pattern in this save (or null). */
+function latestGus(id) {
+  const list = S.get().gallery.filter((g) => g.pattern === id);
+  return list.length ? list.reduce((a, b) => (b.finished > a.finished ? b : a)) : null;
+}
 /** The latest finished Scarf for Gus in this save (or null). */
 export function latestGusScarf() {
   const list = S.get().gallery.filter((g) => g.pattern === GUS_PATTERN);
@@ -102,7 +165,7 @@ export function sendGusScarf() {
 }
 
 /** The cookie as it stands (the finish screen promises Gus the scarf only if it was written). */
-export const gusScarfSent = () => readCookie(SCARF_COOKIE) != null;
+export const gusSent = (id) => readCookie(id === GUS_PATTERN ? SCARF_COOKIE : hatCookie(id)) != null;
 
 /** Debug: what the crossover sees. */
-export const gusDebug = () => ({ player: readCookie(PLAYER_COOKIE), scarf: readCookie(SCARF_COOKIE), offered: gusOffered() });
+export const gusDebug = () => ({ player: readCookie(PLAYER_COOKIE), scarf: readCookie(SCARF_COOKIE), hats: Object.fromEntries(Object.keys(GUS_HATS).map((id) => [GUS_HATS[id], readCookie(hatCookie(id))])), offered: gusOffered() });

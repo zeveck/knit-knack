@@ -4,7 +4,7 @@
 import { el, go, registerScreen, currentScreen, fmt, nb } from './ui.js';
 import { onTap, setKeyHandler } from './input.js';
 import * as S from './state.js';
-import { GUS_PATTERN, gusScarfSent } from './gus.js';
+import { isGus, gusSent } from './gus.js';
 import * as audio from './audio.js';
 import * as toasts from './toasts.js';
 import { pieceRender, objectRender, cellFor, recordChart } from './render.js';
@@ -78,7 +78,7 @@ function enter(id) {
   ui.replaceChildren(
     el('h2', { text: pat.name }),
     el('div', { class: 'facts', text: `${fmt(gal.yarns.length)} stitches · ${used.length} yarn${used.length > 1 ? 's' : ''}: ${names}` }),
-    ...(pat.id === GUS_PATTERN && gusScarfSent() ? [el('div', { class: 'facts gus-note', text: 'It will be in the Nest wardrobe for Gus or Dove the next time you play Central Park Pigeon in this browser.' })] : []),
+    ...(isGus(pat.id) && gusSent(pat.id) ? [el('div', { class: 'facts gus-note', text: 'It will be in the Nest wardrobe for Gus or Dove the next time you play Central Park Pigeon in this browser.' })] : []),
   );
   btns = el('div', { class: 'btns' });
   const display = el('button', { class: 'btn primary big', text: 'Display it' });
