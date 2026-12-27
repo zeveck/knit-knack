@@ -296,7 +296,7 @@ function roomHint(on) {
 }
 
 // ---------------------------------------------------------------- once a frame
-let lastScope = '', lastT = 0, dressAt = 0;
+let lastScope = '', lastT = 0, dressAt = 0, createDown = false;
 export function tick(t) {
   const dt = Math.min(50, t - lastT); lastT = t;
   const r = pad.poll(t);
@@ -304,12 +304,15 @@ export function tick(t) {
   r.released.forEach(letGo);
   const anyBtn = document.getElementById('pad-any'); if (anyBtn && pad.seen) anyBtn.hidden = true;
   if (r.lost && padOn()) { room.padPutBack(); if (currentScreen() !== 'title') showLost(); }
-  if (!pad.connected || lost) return;
+  if (!pad.connected || lost) { createDown = false; return; }
   const wasOn = padOn();
   if (r.used) { usedInput('gamepad'); audio.unlock(); }
-  if (!padOn()) return;
+  if (!padOn()) { createDown = false; return; }
+  // Create acts as it's let go: held for a second, it reports a bug instead (vendor/report.js)
+  if (r.pressed.includes(CREATE)) { r.pressed = r.pressed.filter((i) => i !== CREATE); createDown = true; }
   if (t > dressAt || !wasOn) { dressAt = t + 150; dress(); }
-  if (reportOpen()) { if (r.pressed.includes(BACK)) window.gameReport.close(); return; }
+  if (reportOpen()) { createDown = false; if (r.pressed.includes(BACK)) window.gameReport.close(); return; }
+  if (createDown && !pad.held[CREATE]) { createDown = false; r.pressed.push(CREATE); }
   // a card that any press closes
   const tip = document.querySelector('.room-tip:not(.out)');
   if (tip && r.pressed.length) { key('Unidentified'); return; }

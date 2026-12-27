@@ -126,6 +126,7 @@ function padHelp() {
     ['{top} or d-pad', 'highlight the yarns and other buttons: move to one, then {bottom}. {right} goes back to knitting'],
     ['Right stick', 'zoom, scroll, or turn a finished piece'],
     ['{create}', '"Use it" or "Undo", while it shows'],
+    ...(window.gameReport && window.gameReport.shown() ? [['Hold {create}', 'report a bug']] : []),
     ['{l3} or {r3}', 'pet the cat (press either stick in)'],
     ['{l1} {r1}', 'in the book, bag and gallery: turn the tabs. {l2} {r2} the next page or doll'],
     ['{right} / {options}', 'back / menu'],
@@ -165,7 +166,7 @@ export function openCredits() {
     el('p', { text: 'Fredoka, copyright 2016 The Fredoka Project Authors (github.com/hafontia/Fredoka-One). Caveat, copyright 2014 The Caveat Project Authors (github.com/googlefonts/caveat). Both are under the SIL Open Font License 1.1, and their license files (fonts/OFL-fredoka.txt, fonts/OFL-caveat.txt) come with the game.' }),
   );
   // only once the game has a repo to report to (the button shows then too)
-  if (window.gameReport && window.gameReport.shown()) box.append(el('h3', { text: 'Bug reports' }), el('p', { text: 'Found a bug? Open the menu and pick "Report a bug", or press Ctrl+Shift+F (you\'ll need a GitHub account).' }));
+  if (window.gameReport && window.gameReport.shown()) box.append(el('h3', { text: 'Bug reports' }), el('p', { text: 'Found a bug? Open the menu and pick "Report a bug", press Ctrl+Shift+F, or hold Create on a controller for a second.' }));
   openSheet('credits', box, { title: 'Credits' });
 }
 

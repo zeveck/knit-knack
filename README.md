@@ -159,7 +159,7 @@ hangs on the wall of the cozy room, growing across its pegs as you knit.
 There's no losing and no timer. Your pieces in progress, your gallery, your dolls, your room and
 your scarf are all saved in your browser.
 
-Found a bug? Pause and pick "Report a bug", or press Ctrl+Shift+F (you'll need a GitHub account).
+Found a bug? Pause and pick "Report a bug", press Ctrl+Shift+F, or hold Create on a controller for a second.
 
 ## How it was made
 
