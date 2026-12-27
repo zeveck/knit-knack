@@ -186,7 +186,10 @@ function setupKind(S) {
     // a hat: its body rounds over the head and the crown closes to the gathered top (a superellipse dome; the
     // rings' own sizes still rule where they're smaller)
     const top = P.S[P.S.length - 1];
-    P.rho = P.rho.map((r, i) => { const t = clamp(P.S[i] / top, 0, 1); return Math.min(r, rho0 * Math.pow(Math.max(0, 1 - Math.pow(t, 2.6)), 1 / 2.6)); });
+    // (a brim cast on wider than the body, #9's sun hat, keeps its own rings)
+    let brim = 0;
+    while (brim < P.rho.length && P.rho[brim] > rho0 * 1.1) brim++;
+    P.rho = P.rho.map((r, i) => { if (i < brim) return r; const t = clamp(P.S[i] / top, 0, 1); return Math.min(r, rho0 * Math.pow(Math.max(0, 1 - Math.pow(t, 2.6)), 1 / 2.6)); });
   }
   if (kind === 'sock') {
     // the heel: the flat range that isn't the leg (CHANGE_2 C.1 flat ranges); the bend runs from its first row's

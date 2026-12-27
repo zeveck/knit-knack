@@ -171,6 +171,8 @@ export class Chart {
       }
       cells.push(row);
     }
+    // a pom-pom in a yarn no stitch uses (the acorn, #9): still a yarn to choose and to list
+    if (def.touch && def.touch.kind === 'pompom' && def.slots && def.slots[def.touch.slot]) this.slotsUsed.add(def.touch.slot);
     this._cells = cells;
     this._attachCables(def.cables || [], (r) => cells[r]);
     if (this.round) this._initRound();

@@ -1008,7 +1008,7 @@ knit(rect(12, 40)).texture('garter').colors((r) => (r === 5 || r === 6 || r === 
   b.rounds(2, (j, i) => (i ? 'p' : 'k'), { slot: 'A' });
   add({ id: 'gus-hat-daisy', name: 'A Daisy Band for Gus/Dove', chapter: 3, technique: 'Stranded daisies in the round', ...ED2,
     source: 'Stockinette in the round between purl rounds, with a stranded daisy (8 sts x 5 rnds) worked 6 times', repeat: { width: 8, edges: 0, rows: 5 },
-    wear: { slot: 'head', fit: 'band' }, kind: 'ring', gauge: CHUNKY, notes: [`${FOR} spring to the park.`, JOG],
+    wear: { slot: 'head', fit: 'band' }, kind: 'ring', gauge: CHUNKY, notes: [`${FOR} spring to the park.`],
     finishing: 'Finishing: weave in the ends and block lightly.',
     slots: { A: Y('sage'), B: Y('cream', 'wool', 'Petals'), C: Y('honey', 'wool', 'Daisy centers') } },
   roundPiece(b.def()));

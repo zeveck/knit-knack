@@ -106,6 +106,8 @@ export function encodeHat(gal, pattern) {
     if (k < 0) { const a = rgb(h); let bd = Infinity; yarns.forEach((q, j) => { const b = rgb(q), d = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2; if (d < bd) { bd = d; k = j; } }); }
     return k;
   };
+  // the pom-pom's (or acorn's, or petals') yarn: the piece's own for that slot; its place among the 8 comes first
+  const t = pattern.touch?.slot || 'B', ty = gal.slots?.[t] || normYarn(pattern.slots[t]), trim = String.fromCharCode(65 + slot(hex6(ty.color)));
   const rows = [];
   for (let r = 1; r <= chart.height; r++) {
     if (steps.has(r)) continue;
@@ -119,8 +121,6 @@ export function encodeHat(gal, pattern) {
   const code = (list) => { let prev = null; return list.map((row) => { let s = '', n = 0; row.forEach((k, i) => { n++; if (row[i + 1] !== k) { s += L(k) + (n > 1 ? n : ''); n = 0; } }); const out = s === prev ? '*' : s; prev = s; return out; }).join('-'); };
   let body = code(rows);
   if (body.length > 900) body = code(rows.map((row) => { const n = {}; for (const k of row) n[k] = (n[k] || 0) + 1; const k = +Object.keys(n).sort((a, b) => n[b] - n[a])[0]; return row.map(() => k); }));
-  // the pom-pom's (or acorn's, or petals') yarn: the piece's own for that slot
-  const t = pattern.touch?.slot || 'B', ty = gal.slots?.[t] || normYarn(pattern.slots[t]), trim = L(slot(hex6(ty.color)));
   return `2.${W}.${H}.${yarns.join('-')}.${trim}.${body}`;
 }
 
