@@ -50,6 +50,11 @@ export function unlock() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   ctx = new AC();
+  // The computer's sound can fail for a moment. Clear it, or Chrome can stay stuck; the next press starts it again.
+  ctx.addEventListener('error', () => {
+    ctx.suspend().catch(() => {});
+    for (const e of ['pointerdown', 'keydown']) window.addEventListener(e, () => ctx.resume().catch(() => {}), { once: true, capture: true });
+  });
   master = ctx.createGain(); master.connect(ctx.destination);
   limiter = ctx.createDynamicsCompressor();
   limiter.threshold.value = -10; limiter.knee.value = 8; limiter.ratio.value = 8; limiter.attack.value = 0.002; limiter.release.value = 0.12;
